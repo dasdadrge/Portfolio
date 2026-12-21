@@ -1279,7 +1279,16 @@
 
         .contact-mail:hover { border-bottom-color: var(--alabaster); transform: translateY(-2px); }
 
-        .contact-alt-links { margin-top: 2rem; }
+        .contact-alt-links { margin-top: 2rem; gap: 0.6rem; }
+        /* The contact section is where the page asks for the call, so its buttons get
+           a full-size target and type instead of the compact chips in the header panel. */
+        .contact-alt-links .mail-btn {
+            min-height: 44px;
+            padding: 0.6rem 1.15rem 0.6rem 0.95rem;
+            gap: 0.55rem;
+            font-size: 0.85rem;
+        }
+        .contact-alt-links .mail-btn svg { width: 18px; height: 18px; }
 
         .contact-meta {
             display: flex;
@@ -2573,7 +2582,7 @@
 
         /* A standalone link is a pointer target, not a word inside a sentence, so it needs
            a box you can actually hit. 24x24 is the WCAG 2.5.8 minimum. */
-        .contact-alt-links a,
+        .contact-alt-links a:not(.mail-btn),
         .contact-meta a,
         .case-embed a:not(.launch-btn) {
             display: inline-block;
