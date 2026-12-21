@@ -2698,9 +2698,9 @@
         .liquid::after {
             background: radial-gradient(circle var(--fr) at var(--fx) var(--fy),
                 var(--fill) 0 96%, transparent 100%);
-            transition: --fr 0.7s cubic-bezier(0.3, 0.9, 0.3, 1);
+            transition: --fr 0.8s cubic-bezier(0.5, 0, 0.75, 0);
         }
-        .liquid.is-full::after { transition-duration: 0.45s; }
+        .liquid.is-full::after { transition-duration: 0.4s; transition-timing-function: cubic-bezier(0.25, 0.8, 0.35, 1); }
         .liquid.liquid-snap::before, .liquid.liquid-snap::after { transition: none; }
         /* doubled class: beats the buttons' own :hover colours wherever they sit */
         .liquid.is-full.is-full { color: var(--fill-ink); }
@@ -4619,7 +4619,13 @@
                 });
                 el.style.setProperty('--fr', p.far + 'px');
                 el.classList.add('is-full');
-                const release = () => { el._liquidT = setTimeout(() => drain(el), 550); };
+                const t0 = performance.now();
+                // However short the click, the fill always reaches the edges and holds a
+                // beat before draining, so a quick tap still reads as "pressed".
+                const release = () => {
+                    const left = Math.max(0, 400 - (performance.now() - t0));
+                    el._liquidT = setTimeout(() => drain(el), left + 650);
+                };
                 el.addEventListener('pointerup', release, { once: true });
                 el.addEventListener('pointercancel', release, { once: true });
             });
