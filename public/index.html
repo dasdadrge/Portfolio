@@ -11,14 +11,14 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://davidlopezcruz.site/">
     <meta property="og:title" content="David Lopez — UX/UI Designer">
-    <meta property="og:description" content="Five case studies, from research to shipped code: MADA, Kebab Gourmet, Brío, Bote and TripMate.">
+    <meta property="og:description" content="Four case studies, from research to shipped code: MADA, Zahir Döner, Brío and Bote.">
     <meta property="og:image" content="https://davidlopezcruz.site/images/og.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Fraunces:ital,opsz,SOFT,WONK,wght@0,9..144,0..100,0..1,100..900;1,9..144,0..100,0..1,100..900&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Big+Shoulders+Display:wght@800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Fraunces:ital,opsz,SOFT,WONK,wght@0,9..144,0..100,0..1,100..900;1,9..144,0..100,0..1,100..900&family=Figtree:wght@500;700&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <style>
         :root {
@@ -28,7 +28,7 @@
             --blue-slate: #536878;
 
             --text-color: var(--alabaster);
-            /* 0.75 not 0.62: over the lighter brand halos (TripMate green, Kebab orange)
+            /* 0.75 not 0.62: over the lighter brand halos (Zahir saffron, Bote lime)
                the old value dropped body copy to a 2.9:1 contrast ratio. */
             --muted-color: rgba(229, 228, 226, 0.75);
             --glass-bg: rgba(229, 228, 226, 0.05);
@@ -204,7 +204,7 @@
 
         /* Carries the active project's brand colour so the CTA is the loudest thing in the
            header. --accent-ink is recomputed per project because white text fails on the
-           lighter accents (TripMate's mint, Kebab's orange). */
+           lighter accents (Zahir's saffron, Bote's lime). */
         .contact-btn {
             font-family: var(--font-ui);
             background: var(--accent-cta, var(--accent));
@@ -704,7 +704,7 @@
             transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
         }
 
-        /* Kebab shipped on both platforms: laptop steps in front, phone slips behind. */
+        /* Zahir is shown on both platforms: laptop steps in front, phone slips behind. */
         /* 126px not 152px: further right and the phone's corner slides under the project
            cards, which sit at 938px and render above it. */
         .device-stage.has-laptop .phone-stage { transform: translate(126px, -58px) scale(0.6); }
@@ -727,7 +727,7 @@
         .hero-laptop { transform-style: preserve-3d; will-change: transform; }
 
         .hero-laptop-screen {
-            aspect-ratio: 1520 / 780;
+            aspect-ratio: 16 / 10;
             background: #0D0F11;
             border: 8px solid #23262B;
             border-bottom-width: 5px;
@@ -874,144 +874,43 @@
 
         /* Real UI elements sit INSIDE the glass tile, fitted to its box. Their aspect ratios
            vary wildly (the price slider is 4.8:1), so contain them rather than stretch. */
-        /* Kebab Gourmet widgets. That site ships zero images — it is all CSS, emoji and
-           inline SVG — so these are rebuilt from its own computed styles (Karla / Bebas Neue,
-           #F97316 orange, #16A34A / #15803D / #14532D greens, its radii and shadows). */
-        .kb { font-family: 'Karla', sans-serif; line-height: 1.15; }
+        /* Zahir Döner pieces, rebuilt in markup from the site's own tokens:
+           Big Shoulders Display + Figtree, Noche #1E1A3A, Pimentón #B83A1B,
+           Azafrán #F4A81D, Yogur #FFF8EC, Perejil #2E6B3F. */
+        .zb { font-family: 'Figtree', sans-serif; line-height: 1.15; color: #1E1A3A; }
+        .zb-d { font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: 0.01em; }
 
-        .kb-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.35em;
-            border-radius: 50px;
-            font-weight: 700;
-            white-space: nowrap;
+        .zb-pill {
+            display: inline-flex; align-items: center; gap: 0.4em;
+            border-radius: 50px; font-weight: 700; white-space: nowrap;
         }
 
-        .kb-order  { background: #F97316; color: #fff; padding: 10px 18px; font-size: 13px; }
-        .kb-menu   { background: #16A34A; color: #fff; padding: 9px 16px;  font-size: 12px; }
-        .kb-wa     { background: #25D366; color: #0A2E17; padding: 9px 14px; font-size: 11px; }
-        .kb-cart   { background: #15803D; color: #fff; padding: 7px 13px;  font-size: 12px; }
+        .zb-order { background: #B83A1B; color: #fff; padding: 11px 18px; font-size: 12px; }
+        .zb-call  { background: #FFF8EC; color: #1E1A3A; border: 2px solid #1E1A3A; padding: 8px 15px; font-size: 12px; }
+        .zb-open  { background: #FFF8EC; color: #2E6B3F; padding: 8px 13px; font-size: 11px; box-shadow: 0 4px 18px rgba(30, 26, 58, 0.14); }
+        .zb-open i { width: 7px; height: 7px; border-radius: 50%; background: #2E6B3F; }
+        .zb-plus  { width: 44px; height: 44px; border-radius: 50%; border: 2px solid #1E1A3A; background: #fff; color: #1E1A3A; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 500; }
 
-        .kb-status {
-            background: #fff;
-            color: #14532D;
-            border: 1px solid rgba(20, 83, 45, 0.15);
-            box-shadow: 0 4px 20px rgba(20, 83, 45, 0.12);
-            border-radius: 16px;
-            padding: 8px 13px;
-            font-size: 11px;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            white-space: nowrap;
+        .zb-stamp {
+            background: #1E1A3A; color: #FFF8EC; border-radius: 10px; padding: 8px 11px;
+            transform: rotate(-4deg); box-shadow: 0 6px 16px rgba(30, 26, 58, 0.3);
         }
+        .zb-stamp b { display: block; font-size: 17px; line-height: 0.95; }
+        .zb-stamp span { display: block; font-size: 15px; color: #F4A81D; line-height: 1; }
 
-        .kb-status i { width: 7px; height: 7px; border-radius: 50%; background: #16A34A; }
+        .zb-offer { background: #F4A81D; border-radius: 14px; padding: 10px 13px; text-align: left; }
+        .zb-offer b { display: block; font-size: 30px; line-height: 0.9; }
+        .zb-offer span { display: block; font-size: 10px; font-weight: 700; margin-top: 3px; }
 
-        .kb-toggle {
-            background: #F0FDF4;
-            color: #14532D;
-            border-radius: 10px;
-            padding: 9px 13px;
-            font-size: 12px;
-            font-weight: 600;
-            white-space: nowrap;
+        .zb-dish {
+            background: #fff; border: 1px solid #EDE6D8; border-radius: 14px; padding: 9px 10px;
+            display: flex; align-items: center; gap: 9px; box-shadow: 0 4px 16px rgba(30, 26, 58, 0.10);
         }
-
-        .kb-promo {
-            background: #fff;
-            border-radius: 14px;
-            padding: 11px 14px;
-            text-align: center;
-            box-shadow: 0 4px 20px rgba(20, 83, 45, 0.12);
-            color: #1A1A1A;
-        }
-
-        .kb-promo b {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 30px;
-            color: #15803D;
-            display: block;
-            line-height: 1;
-        }
-
-        .kb-promo span { font-size: 10px; font-weight: 600; display: block; margin-top: 3px; }
-
-        .kb-choose {
-            background: #16A34A;
-            color: #fff;
-            padding: 11px 18px;
-            font-size: 12px;
-            box-shadow: 0 4px 20px rgba(21, 128, 61, 0.3); /* the site's own button shadow */
-        }
-
-        .kb-dish {
-            background: #fff;
-            border: 1px solid #E8EDE9;
-            border-radius: 14px;
-            padding: 9px 10px;
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            box-shadow: 0 4px 16px rgba(20, 83, 45, 0.10);
-            color: #1A1A1A;
-        }
-
-        .kb-dish-emoji { font-size: 17px; }
-        .kb-dish-txt { display: flex; flex-direction: column; gap: 3px; }
-        .kb-dish-txt b { font-size: 10.5px; font-weight: 700; white-space: nowrap; }
-        .kb-dish-txt em { font-size: 8px; font-style: normal; color: #6B7280; white-space: nowrap; }
-        .kb-dish-chips { display: flex; gap: 4px; }
-
-        .kb-dish-chips span {
-            background: #F0FDF4;
-            color: #15803D;
-            border-radius: 50px;
-            padding: 2px 6px;
-            font-size: 8px;
-            font-weight: 700;
-            white-space: nowrap;
-        }
-
-        .kb-dish-add {
-            width: 19px;
-            height: 19px;
-            flex: 0 0 auto;
-            border-radius: 50%;
-            border: 1.5px solid #16A34A;
-            color: #16A34A;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 12px;
-            font-weight: 700;
-            line-height: 1;
-        }
-
-        .kb-extras {
-            background: #FDF1E7;
-            border-radius: 12px;
-            padding: 8px 10px;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            color: #1A1A1A;
-        }
-
-        .kb-extras-h { font-size: 8px; font-weight: 700; letter-spacing: 0.08em; color: #7C3AED; }
-        .kb-extras-chips { display: flex; gap: 5px; }
-
-        .kb-extras-chips span {
-            background: #fff;
-            border: 1px dashed #C9CFC9;
-            border-radius: 8px;
-            padding: 4px 7px;
-            font-size: 8px;
-            font-weight: 600;
-            white-space: nowrap;
-        }
+        .zb-dish-txt { display: flex; flex-direction: column; gap: 3px; }
+        .zb-dish-txt b { font-size: 11px; font-weight: 700; white-space: nowrap; }
+        .zb-dish-txt em { font-size: 8.5px; font-style: normal; color: #5C5470; white-space: nowrap; }
+        .zb-dish-txt strong { font-size: 9.5px; white-space: nowrap; }
+        .zb-dish .zb-plus { width: 24px; height: 24px; font-size: 14px; border-width: 1.5px; flex: 0 0 auto; }
 
         .frag.is-media img {
             max-width: 76%;
@@ -1722,7 +1621,7 @@
 
         .laptop-screen {
             /* matches the video's own 1520x780 so nothing gets cropped */
-            aspect-ratio: 1520 / 780;
+            aspect-ratio: 16 / 10;
             background: #0D0F11;
             border: 10px solid #23262B;
             border-bottom-width: 6px;
@@ -2497,7 +2396,7 @@
             filter: drop-shadow(0 12px 18px rgba(22, 21, 15, 0.28));
         }
 
-        /* The Kebab pieces are rebuilt in markup and bring their own card, so the outer
+        /* The Zahir pieces are rebuilt in markup and bring their own card, so the outer
            one would be a second frame around the first. */
         .artefact.is-html {
             background: none;
@@ -2951,9 +2850,7 @@
                         <div class="hero-laptop" id="hero-laptop">
                             <div class="hero-laptop-screen">
                                 <video id="hero-video" muted loop playsinline preload="none"
-                                    aria-label="Kebab Gourmet desktop landing page">
-                                    <source src="videos/kebab-landing.mp4" type="video/mp4">
-                                </video>
+                                    aria-label="Zahir Döner: the site on desktop"></video>
                             </div>
                             <div class="laptop-base"></div>
                         </div>
@@ -3051,182 +2948,76 @@
         <a class="case-link" href="https://www.figma.com/proto/qSphxBJ6dGsOYSyLQ6T1Yc/MADA?node-id=12-817&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=12%3A561&amp;starting-point-node-id=12%3A817" target="_blank" rel="noopener"><span data-lang="en">Open full screen in Figma →</span><span data-lang="es">Abrir a pantalla completa en Figma →</span></a>
     </section>
 
-    <section class="case" id="case-tripmate" style="--case-accent:#6AE8A7">
+    <section class="case" id="case-zahir" style="--case-accent:#F4A81D">
         <div class="case-head">
-            <div class="case-logo"><img src="images/projects/tripmate-logo.png" alt="TripMate"></div>
+            <div class="case-logo"><img src="images/projects/zahir-logo.webp" alt="Zahir Döner" width="256" height="256"></div>
             <div>
                 <span class="case-index">Case study 02</span>
-                <h2>TripMate</h2>
-                <p class="case-meta"><span data-lang="en">Collaborative travel planning · 2025 · UX research, IA, prototyping</span><span data-lang="es">Planificación de viajes en grupo · 2025 · Research UX, arquitectura de información, prototipado</span></p>
+                <h2>Zahir Döner</h2>
+                <p class="case-meta"><span data-lang="en">Ordering website redesign · Aljarafe, Sevilla · 2026 · UX audit, concept brand and build</span><span data-lang="es">Rediseño de una web de pedidos · Aljarafe, Sevilla · 2026 · Auditoría UX, marca de concepto y maquetación</span></p>
             </div>
         </div>
 
         <div class="case-grid">
             <div class="case-block">
                 <h3><span data-lang="en">The problem</span><span data-lang="es">El problema</span></h3>
-                <p><span data-lang="en">Travellers juggle one app for packing, another for bookings, another for activities and notes. Things get forgotten, time gets lost, and what should be exciting turns stressful before the trip even starts.</span><span data-lang="es">Los viajeros usan una app para la maleta, otra para las reservas, otra para los planes y las notas. Se olvidan cosas, se pierde tiempo, y lo que debería ilusionar acaba agobiando antes incluso de salir de casa.</span></p>
+                <p><span data-lang="en">I had built an ordering site for a real kebab shop. It looked good on desktop, but people order dinner from their phone, and there it hid the food, asked for your address before showing a single dish and weighed 3.8 MB before you could touch it. I redid it under an invented name, Zahir Döner, so as not to use the shop's own brand. The menu and prices are the real ones.</span><span data-lang="es">Había hecho una web de pedidos para un kebab de verdad. En escritorio quedaba bien, pero la cena se pide desde el móvil, y ahí escondía la comida, pedía la dirección antes de enseñar un plato y pesaba 3,8 MB antes de poder tocarla. La rehice con un nombre inventado, Zahir Döner, para no usar la marca del local. La carta y los precios son los reales.</span></p>
             </div>
             <div class="case-block">
-                <h3><span data-lang="en">Research</span><span data-lang="es">Investigación</span></h3>
+                <h3><span data-lang="en">Audit of the old site</span><span data-lang="es">Auditoría de la web de antes</span></h3>
                 <ul>
-                    <li><span data-lang="en">Four personas built from the distinct ways people travel</span><span data-lang="es">Cuatro perfiles construidos a partir de formas muy distintas de viajar</span></li>
-                    <li><span data-lang="en">Competitive teardown of PackPoint, TripIt and Tripsy</span><span data-lang="es">Análisis a fondo de PackPoint, TripIt y Tripsy</span></li>
-                    <li><span data-lang="en"><strong>PackPoint</strong>, great packing generator, weak itineraries, no collaboration</span><span data-lang="es"><strong>PackPoint</strong>, buen generador de equipaje, flojo en itinerarios y sin nada de colaboración</span></li>
-                    <li><span data-lang="en"><strong>TripIt</strong>, auto-imports bookings, but has no packing checklist at all</span><span data-lang="es"><strong>TripIt</strong>, importa las reservas solo, pero no tiene lista de equipaje</span></li>
-                    <li><span data-lang="en"><strong>Tripsy</strong>, nice UI, but the packing list sits behind the paywall</span><span data-lang="es"><strong>Tripsy</strong>, interfaz cuidada, pero la lista de equipaje está de pago</span></li>
-                    <li><span data-lang="en">Mind map and sitemap before wireframes, then high-fidelity Figma</span><span data-lang="es">Mapa mental y sitemap antes de los wireframes, y después alta fidelidad en Figma</span></li>
+                    <li><span data-lang="en">Checked on a 390 px phone and at 1440 px against the laws of UX and WCAG 2.2</span><span data-lang="es">Revisada en un móvil de 390 px y a 1440 px con las leyes de UX y las pautas WCAG 2.2</span></li>
+                    <li><span data-lang="en">The “Order on WhatsApp” buttons on the dish card only reopened the menu</span><span data-lang="es">Los botones «Pedir por WhatsApp» de la ficha del plato solo volvían a abrir la carta</span></li>
+                    <li><span data-lang="en">White on WhatsApp green at 1.98:1, where AA asks for 4.5:1</span><span data-lang="es">Blanco sobre verde WhatsApp a 1,98:1, cuando AA pide 4,5:1</span></li>
+                    <li><span data-lang="en">Price chips around 24 px tall, zoom blocked and a “delivering now” badge that never switched off</span><span data-lang="es">Chips de precio de unos 24 px, zoom bloqueado y un «Entrega activa ahora» que nunca se apagaba</span></li>
+                    <li><span data-lang="en">Delivery apps listed before its own menu, sending customers to pay 15–35% commission (Qamarero)</span><span data-lang="es">Las apps de reparto antes que la carta propia, mandando clientes a pagar entre un 15 y un 35 % de comisión (Qamarero)</span></li>
                 </ul>
             </div>
             <div class="case-block">
                 <h3><span data-lang="en">Who it's for</span><span data-lang="es">Para quién es</span></h3>
-                <p><span data-lang="en"><strong>Maria, 27</strong>, busy professional who needs a trip set up in minutes.<br><br>
-                <strong>Daniel, 24</strong>, first-time traveller who doesn't know what to pack and worries about losing documents.<br><br>
-                <strong>Carla, 39</strong>, packs for a family of four and shares the trip with her husband.<br><br>
-                <strong>Alex, 28</strong>, adventure seeker who needs it working with no signal.</span><span data-lang="es"><strong>María, 27</strong>, profesional sin tiempo, necesita montar un viaje en minutos.<br><br><strong>Daniel, 24</strong>, primer viaje, no sabe qué meter en la maleta y le preocupa perder los documentos.<br><br><strong>Carla, 39</strong>, prepara el equipaje de cuatro y comparte el viaje con su marido.<br><br><strong>Alex, 28</strong>, aventurero, lo necesita funcionando sin cobertura.</span></p>
+                <p><span data-lang="en"><strong>Ana, 27</strong>, gets home late and orders from the sofa, phone in one hand. She needs to know if it is still open and to order in a few taps.<br><br><strong>Manolo, 45</strong>, orders for four on a Friday, each with their own sauce. He needs the order to arrive right without dictating it.<br><br>🧪 Simulated personas, marked as such in the case study.</span><span data-lang="es"><strong>Ana, 27</strong>, llega tarde a casa y pide desde el sofá con el móvil en una mano. Necesita saber si sigue abierto y pedir en pocos toques.<br><br><strong>Manolo, 45</strong>, pide para cuatro un viernes, cada uno con su salsa. Necesita que llegue bien sin tener que dictarlo.<br><br>🧪 Perfiles simulados, marcados así en el case study.</span></p>
             </div>
             <div class="case-block">
                 <h3><span data-lang="en">Design response</span><span data-lang="es">Respuesta de diseño</span></h3>
                 <ul>
-                    <li><span data-lang="en">Step-by-step trip creation: destination, dates, activities</span><span data-lang="es">Creación del viaje paso a paso: destino, fechas, actividades</span></li>
-                    <li><span data-lang="en">Packing checklist generated from destination, duration and weather</span><span data-lang="es">Lista de equipaje generada según destino, duración y clima</span></li>
-                    <li><span data-lang="en">Multi-bag organisation with visual packing progress</span><span data-lang="es">Organización por bultos con progreso visual de la maleta</span></li>
-                    <li><span data-lang="en">Budget tracker with a spending cap</span><span data-lang="es">Control de presupuesto con límite de gasto</span></li>
-                    <li><span data-lang="en">Share a trip by link, and full offline access</span><span data-lang="es">Compartir el viaje por enlace, y acceso completo sin conexión</span></li>
+                    <li><span data-lang="en">The menu first, your details last and remembered for next time</span><span data-lang="es">La carta primero, los datos al final y guardados para la próxima vez</span></li>
+                    <li><span data-lang="en">One colour, Pimentón, that only means “order”</span><span data-lang="es">Un solo color, Pimentón, que solo significa «pedir»</span></li>
+                    <li><span data-lang="en">A dish sheet where every option shows its price and the button says the total</span><span data-lang="es">Una hoja del plato donde cada opción enseña su precio y el botón dice el total</span></li>
+                    <li><span data-lang="en">Open or closed worked out from the real hours, past midnight too</span><span data-lang="es">Abierto o cerrado calculado con el horario real, también pasada la medianoche</span></li>
+                    <li><span data-lang="en">The order goes out as a complete WhatsApp message, with no commission</span><span data-lang="es">El pedido sale como un mensaje de WhatsApp completo, sin comisión</span></li>
+                    <li><span data-lang="en">Everything you tap is at least 44 px, with the order bar at the bottom</span><span data-lang="es">Todo lo que se toca mide 44 px como mínimo y la barra del pedido va abajo</span></li>
+                </ul>
+            </div>
+            <div class="case-block">
+                <h3><span data-lang="en">Measured before and after</span><span data-lang="es">Antes y después, medido</span></h3>
+                <ul>
+                    <li><span data-lang="en">Downloaded before the page finishes loading: 3,846 KB → 116 KB</span><span data-lang="es">Lo que se descarga antes de que termine de cargar: 3.846 KB → 116 KB</span></li>
+                    <li><span data-lang="en">Lowest text contrast: 1.98:1 → 5.44:1</span><span data-lang="es">Contraste de texto más bajo: 1,98:1 → 5,44:1</span></li>
+                    <li><span data-lang="en">Smallest tap target: about 24 px → 44 px</span><span data-lang="es">Botón más pequeño: unos 24 px → 44 px</span></li>
+                    <li><span data-lang="en">A ready order in 5 taps with saved details</span><span data-lang="es">Un pedido listo en 5 toques con los datos guardados</span></li>
+                    <li><span data-lang="en">The dürüm photos are AI-made and marked as a concept</span><span data-lang="es">Las fotos del dürüm están hechas con IA y van marcadas como concepto</span></li>
                 </ul>
             </div>
             <div class="case-block">
                 <h3><span data-lang="en">Palette &amp; type</span><span data-lang="es">Paleta y tipografía</span></h3>
                 <div class="swatches">
-                    <span class="swatch-item"><span class="swatch" style="background:#6AE8A7"></span><span><code>#6AE8A7</code> <span data-lang="en">Mint for primary actions and trip cards, the app's signature</span><span data-lang="es">Mint para acciones principales y tarjetas de viaje, el sello de la app</span></span></span>
-                    <span class="swatch-item"><span class="swatch" style="background:#5DCB92"></span><span><code>#5DCB92</code> <span data-lang="en">Deep Mint for pressed and secondary states</span><span data-lang="es">Deep Mint para estados pulsados y secundarios</span></span></span>
-                    <span class="swatch-item"><span class="swatch" style="background:#000000"></span><span><code>#000000</code> <span data-lang="en">Black for date pills and labels, maximum contrast on mint</span><span data-lang="es">Black para las píldoras de fecha y etiquetas, máximo contraste sobre menta</span></span></span>
-                    <span class="swatch-item"><span class="swatch" style="background:#B8DAF5"></span><span><code>#B8DAF5</code> <span data-lang="en">Sky drawn from the destination photography, not a fixed brand colour</span><span data-lang="es">Sky sacado de la fotografía del destino, no es un color de marca fijo</span></span></span>
+                    <span class="swatch-item"><span class="swatch" style="background:#1E1A3A"></span><span><code>#1E1A3A</code> <span data-lang="en">Noche, text and dark backgrounds: the shop opens late</span><span data-lang="es">Noche, texto y fondos oscuros: el local abre hasta tarde</span></span></span>
+                    <span class="swatch-item"><span class="swatch" style="background:#B83A1B"></span><span><code>#B83A1B</code> <span data-lang="en">Pimentón, the order button and nothing else (5.74:1 with white)</span><span data-lang="es">Pimentón, el botón de pedir y nada más (5,74:1 con blanco)</span></span></span>
+                    <span class="swatch-item"><span class="swatch" style="background:#F4A81D"></span><span><code>#F4A81D</code> <span data-lang="en">Azafrán, the offer, stamps and the dürüm disc</span><span data-lang="es">Azafrán, la oferta, los sellos y el disco del dürüm</span></span></span>
+                    <span class="swatch-item"><span class="swatch" style="background:#FFF8EC"></span><span><code>#FFF8EC</code> <span data-lang="en">Yogur, the background</span><span data-lang="es">Yogur, el fondo</span></span></span>
                 </div>
-                <p class="case-type"><span data-lang="en">Full-bleed destination photography carries the emotion. The mint and black UI sits on top of it without competing.</span><span data-lang="es">La fotografía del destino a sangre completa es la que aporta la emoción. La interfaz en menta y negro se apoya encima sin competir con ella.</span></p>
+                <p class="case-type"><span data-lang="en"><b>Big Shoulders Display</b> for headlines and prices, narrow like a menu board over the counter, and <b>Figtree</b> for the interface, with tabular figures so the total does not jump. The brand is a concept proposal, not the shop's.</span><span data-lang="es"><b>Big Shoulders Display</b> para titulares y precios, estrecha como un cartel de menú encima del mostrador, y <b>Figtree</b> para la interfaz, con cifras tabulares para que el total no baile. La marca es una propuesta de concepto, no la del local.</span></p>
             </div>
         </div>
 
         <div class="case-stats">
-            <div class="case-stat"><b>4</b><span><span data-lang="en">Personas driving the features</span><span data-lang="es">Perfiles que guiaron las funciones</span></span></div>
-            <div class="case-stat"><b>3</b><span><span data-lang="en">Competitors dissected</span><span data-lang="es">Competidores analizados</span></span></div>
-            <div class="case-stat"><b>93</b><span><span data-lang="en">Pages of documented process</span><span data-lang="es">Páginas de proceso documentado</span></span></div>
+            <div class="case-stat"><b>116 KB</b><span><span data-lang="en">Before load, down from 3,846 KB</span><span data-lang="es">Antes de cargar, antes 3.846 KB</span></span></div>
+            <div class="case-stat"><b><span data-lang="en">5.44:1</span><span data-lang="es">5,44:1</span></b><span><span data-lang="en">Lowest contrast, up from 1.98:1</span><span data-lang="es">Contraste más bajo, antes 1,98:1</span></span></div>
+            <div class="case-stat"><b>44 px</b><span><span data-lang="en">Smallest tap target, up from 24 px</span><span data-lang="es">Botón más pequeño, antes 24 px</span></span></div>
         </div>
 
         <div class="case-embed">
-            <h3><span data-lang="en">Interactive prototype</span><span data-lang="es">Prototipo interactivo</span></h3>
-            <div class="embed-frame">
-                <!-- node-id forced to 16-11 to match starting-point-node-id, so it opens on
-                     the first frame rather than node 2012-4 where the link was copied. -->
-                <button class="embed-facade"
-                    style="--logo:url('images/projects/tripmate-logo.png')"
-                    data-title="TripMate interactive prototype"
-                    data-src="https://embed.figma.com/proto/DvU5LLs3QHkfVgq0OELwXd/Untitled?node-id=16-11&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=0%3A1&amp;starting-point-node-id=16%3A11&amp;embed-host=share">
-                    <span class="embed-play">▶</span>
-                    <span class="embed-cta"><span data-lang="en">Launch the prototype</span><span data-lang="es">Abrir el prototipo</span></span>
-                    <span class="embed-sub"><span data-lang="en">Opens the Figma player in place</span><span data-lang="es">Se abre aquí mismo, sin salir</span></span>
-                </button>
-            </div>
-            <p class="embed-note"><span data-lang="en">Walk through creating a trip, from destination and dates to the packing list it builds for you.</span><span data-lang="es">Recorre el alta de un viaje, desde el destino y las fechas hasta la lista de equipaje que te genera.</span></p>
-        </div>
-
-        <a class="case-link" href="https://www.figma.com/proto/DvU5LLs3QHkfVgq0OELwXd/Untitled?node-id=16-11&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=0%3A1&amp;starting-point-node-id=16%3A11" target="_blank" rel="noopener"><span data-lang="en">Open full screen in Figma →</span><span data-lang="es">Abrir a pantalla completa en Figma →</span></a>
-    </section>
-
-    <section class="case" id="case-kebab" style="--case-accent:#FF751F">
-        <div class="case-head">
-            <div class="case-logo"><img src="images/projects/kebab-logo.png" alt="Kebab Gourmet"></div>
-            <div>
-                <span class="case-index">Case study 03</span>
-                <h2>Kebab Gourmet</h2>
-                <p class="case-meta"><span data-lang="en">Ordering website · Espartinas, Sevilla · 2026 · Self-initiated, designed and coded</span><span data-lang="es">Web de pedidos · Espartinas, Sevilla · 2026 · Proyecto propio, diseñado y programado</span></p>
-            </div>
-        </div>
-
-        <div class="case-grid">
-            <div class="case-block">
-                <h3><span data-lang="en">The problem</span><span data-lang="es">El problema</span></h3>
-                <p><span data-lang="en">A neighbourhood kebab shop with no storefront of its own: orders arrived by phone or through Glovo, Just Eat and Uber Eats, each taking a cut and owning the customer relationship. I built it a direct channel on my own initiative, as a pitch.</span><span data-lang="es">Un kebab de barrio sin escaparate propio: los pedidos le entraban por teléfono o vía Glovo, Just Eat y Uber Eats, cada uno llevándose su comisión y quedándose con la relación con el cliente. Le construí un canal directo por iniciativa propia, a modo de propuesta.</span></p>
-            </div>
-            <div class="case-block">
-                <h3><span data-lang="en">Where it stands</span><span data-lang="es">En qué punto está</span></h3>
-                <ul>
-                    <li><span data-lang="en">Self-initiated: designed and coded speculatively for a real shop, not commissioned</span><span data-lang="es">Iniciativa propia: diseñado y programado por mi cuenta para un local real, sin encargo previo</span></li>
-                    <li><span data-lang="en">The handover never closed, so the live site routes orders to my own phone rather than theirs</span><span data-lang="es">La venta nunca llegó a cerrarse, así que la web envía los pedidos a mi móvil y no al suyo</span></li>
-                    <li><span data-lang="en">It is a working build rather than a mockup. The flow, the cart and the ordering all run</span><span data-lang="es">Es una versión funcionando y no una maqueta. El flujo, el carrito y el pedido corren de verdad</span></li>
-                    <li><span data-lang="en">Constraints came from the real business: its menu, split opening hours and the platforms it already sold on</span><span data-lang="es">Las restricciones salieron del negocio real: su carta, su horario partido y las plataformas en las que ya vendía</span></li>
-                    <li><span data-lang="en">No formal discovery deck here, unlike MADA and TripMate. The requirements came from the operation itself</span><span data-lang="es">Aquí no hubo fase de descubrimiento formal, a diferencia de MADA y TripMate. Los requisitos salían de la propia operativa del local</span></li>
-                </ul>
-            </div>
-            <div class="case-block">
-                <h3><span data-lang="en">Who it's for</span><span data-lang="es">Para quién es</span></h3>
-                <p><span data-lang="en"><strong>The customer</strong>, hungry, one hand on a phone, deciding in under a minute. Not browsing, not comparing.<br><br>
-                <strong>The shop</strong>, which needs the order to land somewhere it already watches during service, without new software to learn mid-rush.</span><span data-lang="es"><strong>El cliente</strong>, con hambre y una mano en el móvil, decidiendo en menos de un minuto. Ni navega ni compara.<br><br><strong>El local</strong>, que necesita el pedido donde ya está mirando durante el servicio, sin aprender software nuevo en plena hora punta.</span></p>
-            </div>
-            <div class="case-block">
-                <h3><span data-lang="en">Design response</span><span data-lang="es">Respuesta de diseño</span></h3>
-                <ul>
-                    <li><span data-lang="en">One flow you can run with a thumb. Pick, customise, order</span><span data-lang="es">Un flujo entero que se hace con el pulgar. Elegir, personalizar, pedir</span></li>
-                    <li><span data-lang="en">Extras and sauces as chips instead of dropdowns, so nothing is hidden</span><span data-lang="es">Extras y salsas como fichas en vez de desplegables, para que no haya nada escondido</span></li>
-                    <li><span data-lang="en">Persistent cart and an order button that never leaves the screen</span><span data-lang="es">Carrito persistente y un botón de pedir que nunca se va de pantalla</span></li>
-                    <li><span data-lang="en">Delivery or pickup toggle with an address form</span><span data-lang="es">Selector de envío o recogida con formulario de dirección</span></li>
-                    <li><span data-lang="en">WhatsApp as a real ordering route, not a fallback afterthought</span><span data-lang="es">WhatsApp como vía de pedido de verdad, no como parche de última hora</span></li>
-                    <li><span data-lang="en">Honest hand-off to Glovo, Just Eat and Uber Eats for those who prefer them</span><span data-lang="es">Derivación honesta a Glovo, Just Eat y Uber Eats para quien los prefiera</span></li>
-                </ul>
-            </div>
-            <div class="case-block">
-                <h3><span data-lang="en">Palette &amp; type</span><span data-lang="es">Paleta y tipografía</span></h3>
-                <div class="swatches">
-                    <span class="swatch-item"><span class="swatch" style="background:#F97316"></span><span><code>#F97316</code> <span data-lang="en">Orange the brand colour, reserved for "Pedir Ahora"</span><span data-lang="es">Orange el color de marca, reservado para "Pedir Ahora"</span></span></span>
-                    <span class="swatch-item"><span class="swatch" style="background:#16A34A"></span><span><code>#16A34A</code> <span data-lang="en">Green for confirm and checkout, kept distinct from the brand button</span><span data-lang="es">Green para confirmar y pagar, separado a propósito del botón de marca</span></span></span>
-                    <span class="swatch-item"><span class="swatch" style="background:#F0FDF4"></span><span><code>#F0FDF4</code> <span data-lang="en">Mint Wash for selected states and price chips</span><span data-lang="es">Mint Wash para estados seleccionados y fichas de precio</span></span></span>
-                    <span class="swatch-item"><span class="swatch" style="background:#1A1A1A"></span><span><code>#1A1A1A</code> <span data-lang="en">Near-black for body copy, softer than pure black on white</span><span data-lang="es">Near-black para el cuerpo de texto, más suave que el negro puro sobre blanco</span></span></span>
-                </div>
-                <p class="case-type"><span data-lang="en">Type is <b>Karla</b> for the interface and <b>Bebas Neue</b> for the discount figures, condensed so a "50%" lands hard without stealing the button's colour.</span><span data-lang="es">La tipografía es <b>Karla</b> para la interfaz y <b>Bebas Neue</b> para las cifras de descuento, condensada para que un "50%" golpee sin robarle el color al botón.</span></p>
-            </div>
-        </div>
-
-        <div class="case-stats">
-            <div class="case-stat"><b>5</b><span><span data-lang="en">Menu categories built</span><span data-lang="es">Categorías de carta montadas</span></span></div>
-            <div class="case-stat"><b>3</b><span><span data-lang="en">Delivery platforms linked</span><span data-lang="es">Plataformas de reparto enlazadas</span></span></div>
-            <div class="case-stat"><b>1</b><span><span data-lang="en">Of the three taken all the way to code</span><span data-lang="es">De los tres llevado hasta el código</span></span></div>
-        </div>
-
-        <div class="case-embed">
-            <h3><span data-lang="en">Built for both</span><span data-lang="es">Hecho para ambas</span></h3>
-            <div class="device-duo">
-                <div class="duo-laptop">
-                    <div class="laptop-screen">
-                        <!-- preload="none" + play only while on screen: the video should not
-                             download for someone who never scrolls this far. -->
-                        <video id="kebab-video" muted loop playsinline preload="none"
-                            aria-label="Kebab Gourmet landing page walkthrough">
-                            <source src="videos/kebab-landing.mp4" type="video/mp4">
-                        </video>
-                    </div>
-                    <div class="laptop-base"></div>
-                    <p class="duo-label"><span data-lang="en">Desktop, the landing</span><span data-lang="es">Escritorio, la landing</span></p>
-                </div>
-                <div class="duo-phone">
-                    <div class="duo-phone-body">
-                        <div class="duo-phone-notch"></div>
-                        <div class="duo-phone-screen">
-                            <img src="images/projects/kebab-screen.png" alt="Kebab Gourmet ordering flow on mobile">
-                        </div>
-                    </div>
-                    <p class="duo-label"><span data-lang="en">Mobile, the order</span><span data-lang="es">Móvil, el pedido</span></p>
-                </div>
-            </div>
-            <p class="embed-note"><span data-lang="en">Same product doing two jobs. The desktop landing sells the place and the phone takes the order.</span><span data-lang="es">Mismo producto haciendo dos trabajos. La landing de escritorio vende el local y el móvil recoge el pedido.</span></p>
-        </div>
-
-        <a class="case-link" href="https://kebab-gourmet-website.vercel.app/" target="_blank" rel="noopener">
-            <span class="live-dot" aria-hidden="true"></span>
-            <span data-lang="en">Visit the live site →</span><span data-lang="es">Ver la web en funcionamiento →</span>
-        </a>
-
-        <div class="case-embed">
-            <h3><span data-lang="en">Rebrand proposal: Zahir Döner<span class="case-concept-tag">Concept</span></span><span data-lang="es">Propuesta de rebranding: Zahir Döner<span class="case-concept-tag">Concepto</span></span></h3>
-            <p class="case-concept-text"><span data-lang="en">After shipping the site I redid the brand and the site as a proposal, under an invented name, Zahir Döner, so as not to use the shop's own mark. The menu and prices are the real ones. The dürüm photos are AI-made. Measured against the shipped site: data before the page finishes loading went from 3,846 KB to 116 KB, the weakest text contrast from 1.98:1 to 5.44:1 and the smallest tap target from about 24 px to 44 px.</span><span data-lang="es">Después de publicar la web rehice la marca y la web como propuesta, con un nombre inventado, Zahir Döner, para no usar la marca del local. La carta y los precios son los reales. Las fotos del dürüm están hechas con IA. Comparado con la web publicada: lo que se descarga antes de que termine de cargar pasó de 3.846 KB a 116 KB, el contraste de texto más bajo de 1,98:1 a 5,44:1 y el botón más pequeño de unos 24 px a 44 px.</span></p>
+            <h3><span data-lang="en">How it works, recorded from the site</span><span data-lang="es">Así funciona, grabado de la web</span></h3>
             <div class="device-duo">
                 <div class="duo-laptop">
                     <div class="laptop-screen laptop-screen--app">
@@ -3247,13 +3038,17 @@
             </div>
             <p class="embed-note"><span data-lang="en">Screen recording of the working site, in Spanish. Scroll opens the dürüm, then a dish is built and an order prepared. Nothing is sent: the number is made up.</span><span data-lang="es">Grabación de la web funcionando. Al bajar se abre el dürüm, luego se monta un plato y se prepara un pedido. No se envía nada: el número es inventado.</span></p>
         </div>
+
+        <a class="case-link" href="case-studies/zahir-case-study.pdf" target="_blank" rel="noopener">
+            <span data-lang="en">Read the full case study (PDF, in Spanish) →</span><span data-lang="es">Leer el case study completo (PDF) →</span>
+        </a>
     </section>
 
     <section class="case" id="case-brio" style="--case-accent:#FF4D2E">
         <div class="case-head">
             <div class="case-logo"><img src="images/projects/brio-logo.png" alt="Brío"></div>
             <div>
-                <span class="case-index">Case study 04</span>
+                <span class="case-index">Case study 03</span>
                 <h2>Brío</h2>
                 <p class="case-meta"><span data-lang="en">Fitness and nutrition PWA · Spain · 2026 · Whole product: research, UX/UI and code</span><span data-lang="es">PWA de entreno y nutrición · España · 2026 · Producto entero: research, UX/UI y código</span></p>
             </div>
@@ -3356,7 +3151,7 @@
         <div class="case-head">
             <div class="case-logo"><img src="images/projects/bote-logo.png" alt="Bote"></div>
             <div>
-                <span class="case-index">Case study 05</span>
+                <span class="case-index">Case study 04</span>
                 <h2>Bote</h2>
                 <p class="case-meta"><span data-lang="en">Money app for coaches · Spain · 2026 · Whole product: research, UX/UI and code</span><span data-lang="es">App de dinero para entrenadores · España · 2026 · Producto entero: research, UX/UI y código</span></p>
             </div>
@@ -3536,11 +3331,11 @@
                 obSkip: 'Skip', obNext: 'Next', obDone: 'Got it',
                 obSteps: {
                     switch: {
-                        title: 'The three projects',
+                        title: 'The projects',
                         body: 'This is the index. Tap a row and everything above it changes to that project.'
                     },
                     switchDesk: {
-                        title: 'The three projects',
+                        title: 'The projects',
                         body: 'This is the index. Click a row and everything above it changes with it, the screen, the copy and the colour.'
                     },
                     nav: {
@@ -3568,11 +3363,11 @@
                 obSkip: 'Saltar', obNext: 'Siguiente', obDone: 'Entendido',
                 obSteps: {
                     switch: {
-                        title: 'Los tres proyectos',
+                        title: 'Los proyectos',
                         body: 'Este es el índice. Toca una fila y cambia todo lo de arriba a ese proyecto.'
                     },
                     switchDesk: {
-                        title: 'Los tres proyectos',
+                        title: 'Los proyectos',
                         body: 'Este es el índice. Pulsa una fila y cambia todo lo de arriba, la pantalla, el texto y el color.'
                     },
                     nav: {
@@ -3664,7 +3459,7 @@
                 key: 'mada',
                 name: 'MADA',
                 meta: { en: 'End-to-end UX/UI · 2026', es: 'UX/UI de principio a fin · 2026' },
-                screen: 'images/projects/mada-screen.png',
+                screen: 'images/projects/mada-screen.webp',
                 screenBg: '#F9F8F3',       // sampled from the screenshot's top edge
                 screenBgBottom: '#231F20', // sampled from its bottom nav bar
                 // Hero copy. Title/side lines stay <= 8 chars: at 7vw anything longer
@@ -3707,100 +3502,56 @@
                 bg: { core: '#2E5BFF', inner: '#16277A', mid: '#0D1226', outer: '#231F20' }
             },
             {
-                key: 'tripmate',
-                name: 'TripMate',
-                meta: { en: 'Research and architecture · 2025', es: 'Investigación y arquitectura · 2025' },
-                screen: 'images/projects/tripmate-screen.png',
-                // This screenshot's edges are photographic gradients, not flat colour,
-                // so the strips are gradients sampled across the top and bottom rows.
-                screenBg: 'linear-gradient(90deg, #B2D5F1 0%, #AED4F3 50%, #A2CBEE 100%)',
-                screenBgBottom: 'linear-gradient(90deg, #DA9AB5 0%, #C88DAB 50%, #B582A1 100%)',
-                hero: {
-                    en: {
-                        eyebrow: 'Information architecture · mobile app · 2025',
-                        title: ['One of the four personas', 'travelled with no signal.'],
-                        desc: 'I tried PackPoint, TripIt and Tripsy to see which piece each one kept behind a paywall. Four personas came out of the research, and the sitemap and the flows came out of them. Offline mode is there because of Alex, and the packing list is built from the destination, the dates and the forecast.',
-                        facts: [
-                            ['Method', 'Four personas, three competitors, sitemap, flows'],
-                            ['Output', '93 pages, from wireframe to prototype']
-                        ]
-                    },
-                    es: {
-                        eyebrow: 'Arquitectura de la información · app móvil · 2025',
-                        title: ['Uno de los cuatro perfiles', 'viajaba sin cobertura.'],
-                        desc: 'Probé PackPoint, TripIt y Tripsy para ver qué pieza dejaba cada una detrás del muro de pago. De la investigación salieron cuatro perfiles, y de ahí el mapa del sitio y los flujos. El modo sin conexión entró por Alex, y la lista de equipaje se genera según el destino, los días y el tiempo que va a hacer.',
-                        facts: [
-                            ['Método', 'Cuatro perfiles, tres competidores, mapa y flujos'],
-                            ['Entrega', '93 páginas, del wireframe al prototipo']
-                        ]
-                    }
-                },
-                logo: 'images/projects/tripmate-logo.png',
-                // Tiles sized so each element is downscaled, never blown up.
-                frags: {
-                    f1: { src: 'images/frags/tripmate/activity-card.png', look: 'plate',    tile: [180, 180] },
-                    f2: { src: 'images/frags/tripmate/destination-pill.png', look: 'plate', tile: [190, 90] },
-                    f3: { src: 'images/frags/tripmate/trip-card.png', look: 'plate',        tile: [120, 120] },
-                    f4: { src: 'images/frags/tripmate/booking-card.png', look: 'plate',     tile: [130, 108] },
-                    f5: { src: 'images/frags/tripmate/packing-item.png', look: 'plate',     tile: [110, 110] },
-                    f7: { src: 'images/frags/tripmate/bag-icon.png', look: 'pale',         tile: [52, 52] },
-                    f8: { src: 'images/frags/tripmate/next-button.png', look: 'plate',      tile: [120, 60] },
-                    f9: { src: 'images/frags/tripmate/stats-pill.png', look: 'plate',       tile: [110, 56] }
-                },
-                accent: '#6AE8A7', // the "Sierra Nevada" card green
-                // Sky blue core (from the prototype's sky) fading through their green.
-                bg: { core: '#B8DAF5', inner: '#2F8F68', mid: '#12303A', outer: '#0A0A0A' }
-            },
-            {
-                key: 'kebab',
-                name: 'Kebab Gourmet',
-                meta: { en: 'Design, code and deployment · 2026', es: 'Diseño, código y despliegue · 2026' },
+                key: 'zahir',
+                name: 'Zahir Döner',
+                meta: { en: 'UX audit, concept brand and build · 2026', es: 'Auditoría UX, marca de concepto y web · 2026' },
                 flag: 'New',   // most recent work — called out on the card
-                screen: 'images/projects/kebab-screen.png',
-                screenBg: '#7F7F7F',       // uniform dimmed overlay behind the cart modal
-                screenBgBottom: '#FFFFFF', // white bar under the WhatsApp order button
-                hasDesktop: true,          // shipped on web too — brings the laptop into the hero
+                screen: 'images/projects/zahir-screen.webp',
+                screenBg: '#FFF8EC',       // Yogur, the site's background, top and bottom
+                screenBgBottom: '#FFF8EC',
+                hasDesktop: true,          // built for desktop too — brings the laptop into the hero
+                desktopVideo: 'videos/zahir-app-mac-es.mp4',
                 hero: {
                     en: {
-                        eyebrow: 'UX/UI, build and deployment · web · 2026',
-                        title: ['The empty and error states', 'were not in my Figma.'],
-                        desc: 'I did this one on my own, design, front end and deployment. Publishing it turned up things I had not solved. What shows while it loads, what the cart says when it is empty, how you fill in an address one-handed on a phone. I also left a WhatsApp order in, because not everyone wants to fill in a form.',
+                        eyebrow: 'UX audit, concept brand and build · web · 2026',
+                        title: ['On a phone, the old site', 'hid the food.'],
+                        desc: 'A real kebab shop\'s ordering site, redone under an invented name. I audited it against the laws of UX and WCAG: it asked for your address before showing a dish, its WhatsApp buttons only reopened the menu and it weighed 3.8 MB. Now the menu comes first, every option shows its price and the order goes out as a complete WhatsApp message.',
                         facts: [
-                            ['Scope', 'Design, front end and deployment'],
-                            ['Status', 'Live and taking orders']
+                            ['Measured', '3,846 KB → 116 KB before load'],
+                            ['Brand', 'Concept proposal, not the shop\'s']
                         ]
                     },
                     es: {
-                        eyebrow: 'UX/UI, maquetación y despliegue · web · 2026',
-                        title: ['Los estados vacíos y de error', 'no estaban en mi Figma.'],
-                        desc: 'Este lo hice yo entero, diseño, maquetación y despliegue. Al publicarlo aparecieron cosas que no había resuelto. Qué se ve mientras carga, qué pone el carrito cuando está vacío, cómo se rellena una dirección con una mano en el móvil. También dejé el pedido por WhatsApp, porque no todo el mundo quiere rellenar un formulario.',
+                        eyebrow: 'Auditoría UX, marca de concepto y web · 2026',
+                        title: ['En el móvil, la web de antes', 'escondía la comida.'],
+                        desc: 'La web de pedidos de un kebab de verdad, rehecha con un nombre inventado. La audité con las leyes de UX y WCAG: pedía la dirección antes de enseñar un plato, sus botones de WhatsApp solo volvían a abrir la carta y pesaba 3,8 MB. Ahora la carta va primero, cada opción enseña su precio y el pedido sale como un mensaje de WhatsApp completo.',
                         facts: [
-                            ['Alcance', 'Diseño, maquetación y despliegue'],
-                            ['Estado', 'En línea y recogiendo pedidos']
+                            ['Medido', '3.846 KB → 116 KB antes de cargar'],
+                            ['Marca', 'Propuesta de concepto, no la del local']
                         ]
                     }
                 },
-                logo: 'images/projects/kebab-logo.png',
-                // Rebuilt in markup rather than exported, because the live site has no images.
+                logo: 'images/projects/zahir-logo.webp',
+                // Rebuilt in markup from the site's tokens, so they stay sharp at any size.
                 frags: {
-                    f1: { tile: [210, 116], html: '<div class="kb kb-dish"><span class="kb-dish-emoji">🌯</span><div class="kb-dish-txt"><b>Menú Pita Kebab</b><em>Pollo / Ternera / Mixto</em><div class="kb-dish-chips"><span>Solo 4,50€</span><span>Menú 7,00€</span></div></div><span class="kb-dish-add">+</span></div>' },
-                    f2: { tile: [190, 90],  html: '<div class="kb kb-pill kb-choose">Elegir platos →</div>' },
-                    f3: { tile: [170, 82],  html: '<div class="kb kb-status"><i></i>Entrega activa ahora</div>' },
-                    f4: { tile: [84, 72],   html: '<div class="kb kb-pill kb-cart">🛒 0</div>' },
-                    f5: { tile: [192, 88],  html: '<div class="kb kb-extras"><span class="kb-extras-h">✚ EXTRAS</span><div class="kb-extras-chips"><span>Con Huevo +1€</span><span>Con Queso +0,50€</span></div></div>' },
-                    f7: { tile: [124, 58],  html: '<div class="kb kb-pill kb-wa">💬 WhatsApp</div>' },
-                    f8: { tile: [116, 100], html: '<div class="kb kb-promo"><b>50%</b><span>Descuento<br>en Kapsalone</span></div>' },
-                    f9: { tile: [132, 62],  html: '<div class="kb kb-toggle">🛵 A domicilio</div>' }
+                    f1: { tile: [214, 92],  html: '<div class="zb zb-dish"><div class="zb-dish-txt"><b>Dürüm de pollo</b><em>Salsa de yogur, lechuga y tomate</em><strong>Menú 7,90 €</strong></div><span class="zb-plus">+</span></div>' },
+                    f2: { tile: [190, 80],  html: '<div class="zb zb-pill zb-order">Ver la carta y pedir</div>' },
+                    f3: { tile: [184, 70],  html: '<div class="zb zb-pill zb-open"><i></i>Abierto · cierra 00:30</div>' },
+                    f4: { tile: [72, 72],   html: '<div class="zb zb-plus">+</div>' },
+                    f5: { tile: [130, 96],  html: '<div class="zb zb-stamp zb-d"><b>Menú dürüm</b><span>7,90 €</span></div>' },
+                    f7: { tile: [108, 58],  html: '<div class="zb zb-pill zb-call">Llamar</div>' },
+                    f8: { tile: [124, 100], html: '<div class="zb zb-offer"><b class="zb-d">-50 %</b><span>Kapsalone este mes</span></div>' },
+                    f9: { tile: [132, 62],  html: '<div class="zb zb-pill zb-open">Envío 1,50 €</div>' }
                 },
-                accent: '#FF751F', // their orange, sampled from the app icon
-                // White core, orange halo. The white is kept inside 14% so the phone covers it.
-                bg: { core: '#FFFFFF', inner: '#C2551A', mid: '#2A1405', outer: '#0A0A0A' }
+                accent: '#F4A81D', // Azafrán
+                // Azafrán core fading into Noche, the brand's night blue.
+                bg: { core: '#FFF8EC', inner: '#F4A81D', mid: '#2A2350', outer: '#1E1A3A' }
             },
             {
                 key: 'brio',
                 name: 'Brío',
                 meta: { en: 'Product, UX/UI and code · 2026', es: 'Producto, UX/UI y código · 2026' },
-                screen: 'images/projects/brio-screen.png',
+                screen: 'images/projects/brio-screen.webp',
                 screenBg: '#E7C5C4',       // sampled from the screenshot's top edge
                 screenBgBottom: '#E8E3E9', // and from under its tab bar
                 hero: {
@@ -3839,7 +3590,7 @@
                 key: 'bote',
                 name: 'Bote',
                 meta: { en: 'Product, UX/UI and code · 2026', es: 'Producto, UX/UI y código · 2026' },
-                screen: 'images/projects/bote-screen.png',
+                screen: 'images/projects/bote-screen.webp',
                 screenBg: '#E9E8E4',
                 screenBgBottom: '#EEEDE9',
                 hero: {
@@ -3876,10 +3627,10 @@
             }
         ];
 
-        // 2026 work first (MADA, Kebab, Brío, Bote), TripMate 2025 last. Sorting here rather than
+        // Order of the index: MADA, Zahir, Brío, Bote. Sorting here rather than
         // reordering the literals keeps every project's config in one readable block, and
         // the case-study numbering below is derived from this order so they can't drift.
-        const ORDER = ['mada', 'kebab', 'brio', 'bote', 'tripmate'];
+        const ORDER = ['mada', 'zahir', 'brio', 'bote'];
         PROJECTS.sort((a, b) => ORDER.indexOf(a.key) - ORDER.indexOf(b.key));
 
         // Warm the cache up front. Without this the first switch to a project inserts an
@@ -3963,7 +3714,10 @@
             document.documentElement.style.setProperty('--accent-paper', onPaper(project.accent));
             // Only the project that actually shipped on desktop gets the laptop.
             deviceStage.classList.toggle('has-laptop', !!project.hasDesktop);
-            if (project.hasDesktop) heroVideo.play().catch(() => {}); else heroVideo.pause();
+            if (project.hasDesktop) {
+                if (heroVideo.getAttribute('src') !== project.desktopVideo) heroVideo.src = project.desktopVideo;
+                heroVideo.play().catch(() => {});
+            } else heroVideo.pause();
 
             // The status bar is painted with the screenshot's own background colour so the
             // notch sits in empty space instead of over the app's header.
@@ -4452,21 +4206,6 @@
             appVideos.forEach(v => { v.controls = true; });
         }
 
-        /* ---------- Case study video: only runs while it is on screen ---------- */
-        const kebabVideo = document.getElementById('kebab-video');
-        if (kebabVideo && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        kebabVideo.play().catch(() => {}); // autoplay can still be refused
-                    } else {
-                        kebabVideo.pause();
-                    }
-                });
-            }, { threshold: 0.35 }).observe(kebabVideo);
-        } else if (kebabVideo) {
-            kebabVideo.controls = true; // reduced motion: let the visitor start it
-        }
 
         /* ---------- Ambient particles ---------- */
         const particlesContainer = document.getElementById('particles-container');
