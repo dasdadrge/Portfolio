@@ -2591,11 +2591,10 @@
         }
 
         /* ---------- Liquid buttons ----------
-           Hover: a drop of dense liquid gathers where the pointer enters and follows it
-           with a lag, its edge wobbling through an SVG displacement filter. Press: the
-           button gives like jelly, a ring spreads from the finger and a few drops are
-           thrown out and fall. Colours come from the button's own text colour, so the
-           same rule works on light and dark buttons. */
+           On hover the button fills with the colour of its own active state, the way a
+           dense liquid would: it pours in from where the pointer entered, its edge
+           wobbling through an SVG displacement filter, and drains back out towards where
+           the pointer leaves. The text changes to the ink that sits on that colour. */
         @property --lx { syntax: '<length>'; inherits: true; initial-value: 0px; }
         @property --ly { syntax: '<length>'; inherits: true; initial-value: 0px; }
         @property --lr { syntax: '<length>'; inherits: true; initial-value: 0px; }
@@ -2604,6 +2603,8 @@
             isolation: isolate;
             overflow: hidden;
             -webkit-tap-highlight-color: transparent;
+            --fill: var(--alabaster);
+            --fill-ink: var(--onyx);
         }
         .liquid::before {
             content: '';
@@ -2611,70 +2612,31 @@
             inset: -40%;
             z-index: -1;
             pointer-events: none;
-            background:
-                radial-gradient(circle var(--lr) at var(--lx) var(--ly),
-                    color-mix(in srgb, currentColor 20%, transparent) 0 82%,
-                    color-mix(in srgb, currentColor 34%, transparent) 92%,
-                    transparent 97%),
-                radial-gradient(circle calc(var(--lr) * 0.35) at calc(var(--lx) - var(--lr) * 0.25) calc(var(--ly) - var(--lr) * 0.3),
-                    color-mix(in srgb, white 30%, transparent), transparent);
+            background: radial-gradient(circle var(--lr) at var(--lx) var(--ly),
+                var(--fill) 0 96%, transparent 100%);
             filter: url(#liquid-wobble);
-            transition: --lx 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-                        --ly 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-                        --lr 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: --lr 0.75s cubic-bezier(0.3, 0.9, 0.3, 1);
         }
-        .liquid.is-wet { --lr: 58px; }
         .liquid.liquid-snap::before { transition: none; }
-        .liquid::after {
-            /* the meniscus: a soft sheen along the top edge while the liquid is in */
-            content: '';
-            position: absolute;
-            inset: 0;
-            z-index: -1;
-            pointer-events: none;
-            border-radius: inherit;
-            box-shadow: inset 0 1px 0 color-mix(in srgb, currentColor 28%, transparent),
-                        inset 0 -6px 14px -8px color-mix(in srgb, currentColor 30%, transparent);
-            opacity: 0;
-            transition: opacity 0.6s ease;
-        }
-        .liquid.is-wet::after { opacity: 1; }
-        .liquid-ring {
-            position: absolute;
-            z-index: -1;
-            width: 12px;
-            height: 12px;
-            margin: -6px 0 0 -6px;
-            border-radius: 50%;
-            pointer-events: none;
-            border: 2px solid color-mix(in srgb, currentColor 55%, transparent);
-            background: color-mix(in srgb, currentColor 18%, transparent);
-            filter: url(#liquid-wobble);
-            animation: liquidRing 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-        }
-        @keyframes liquidRing {
-            to { transform: scale(26); opacity: 0; border-width: 0.3px; }
-        }
-        .liquid.is-pressed { animation: liquidJelly 0.6s cubic-bezier(0.3, 1.6, 0.4, 1); }
-        @keyframes liquidJelly {
-            0%   { scale: 1 1; }
-            18%  { scale: 1.06 0.9; }
-            38%  { scale: 0.96 1.06; }
-            58%  { scale: 1.02 0.98; }
-            100% { scale: 1 1; }
-        }
-        .liquid-drop {
-            position: fixed;
-            z-index: 9999;
-            width: 7px;
-            height: 7px;
-            margin: -3.5px 0 0 -3.5px;
-            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-            pointer-events: none;
-        }
+        /* doubled class: beats the buttons' own :hover colours wherever they sit */
+        .liquid.is-wet.is-wet { color: var(--fill-ink); }
+        /* the liquid is the hover now, so the old instant background swaps stand down */
+        .resume-pill.liquid:hover { background: rgba(229, 228, 226, 0.06); }
+        html[data-surface="paper"] .resume-pill.liquid:hover { background: rgba(22, 21, 15, 0.035); }
+        .mail-btn.liquid:hover { background: rgba(229, 228, 226, 0.04); }
+        .case-tab.liquid:hover { border-color: var(--alabaster); }
+        .case-link.liquid { --fill: var(--case-accent-text, var(--case-accent, var(--alabaster))); }
+        .contact-btn.liquid, .send-btn.liquid { --fill: var(--alabaster); --fill-ink: var(--onyx); }
+        .primary-btn.liquid.is-wet .plus-icon { background: var(--onyx); color: var(--alabaster); }
+        /* On paper (hero and its header) the active colour is ink, not light. */
+        html[data-surface="paper"] .resume-pill.liquid,
+        html[data-surface="paper"] .contact-btn.liquid,
+        .hero .primary-btn.liquid { --fill: var(--ink); --fill-ink: var(--paper); }
+        .hero .primary-btn.liquid.is-wet .plus-icon { background: rgba(255, 255, 255, 0.16); color: inherit; }
+        .case-tab[aria-selected="true"].liquid::before { display: none; }
+        .liquid:active { scale: 0.97; transition: scale 0.12s ease; }
         @media (prefers-reduced-motion: reduce) {
-            .liquid::before, .liquid::after { display: none; }
-            .liquid.is-pressed { animation: none; }
+            .liquid::before { transition: none; filter: none; }
         }
 
         /* ---------- Paper to screen ---------- */
@@ -4494,78 +4456,57 @@
 
         /* ---------- Liquid buttons (see the CSS of the same name) ---------- */
         (function liquidButtons() {
-            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
             const SEL = '.case-link, .primary-btn, .mail-btn, .contact-btn, .send-btn, .case-tab, .resume-pill';
-            function place(el, e) {
+            // ::before is inset by -40% on every side, so points are shifted into its box.
+            function at(el, x, y) {
                 const r = el.getBoundingClientRect();
-                // ::before is inset by -40%, so shift into its own box
-                el.style.setProperty('--lx', (e.clientX - r.left + r.width * 0.4) + 'px');
-                el.style.setProperty('--ly', (e.clientY - r.top + r.height * 0.4) + 'px');
+                const px = x - r.left, py = y - r.top;
+                el.style.setProperty('--lx', (px + r.width * 0.4) + 'px');
+                el.style.setProperty('--ly', (py + r.height * 0.4) + 'px');
+                // far enough to reach the furthest corner, plus room for the wobble
+                const far = Math.hypot(Math.max(px, r.width - px), Math.max(py, r.height - py));
+                return far + 24;
             }
-            function prime(el) {
-                if (el.classList.contains('liquid')) return;
-                el.classList.add('liquid');
+            function fill(el, e) {
+                if (el.disabled) return;
+                el.classList.add('liquid', 'liquid-snap');
+                const full = at(el, e.clientX, e.clientY);
+                el.style.setProperty('--lr', '0px');
+                void el.offsetWidth;
+                el.classList.remove('liquid-snap');
+                el.style.setProperty('--lr', full + 'px');
+                el.classList.add('is-wet');
+            }
+            function drain(el, e) {
+                // Pour out towards the side the pointer left by: move the centre there
+                // first (no travel), keeping the button covered, then shrink.
+                el.classList.add('liquid-snap');
+                const full = at(el, e.clientX, e.clientY);
+                el.style.setProperty('--lr', full + 'px');
+                void el.offsetWidth;
+                el.classList.remove('liquid-snap');
+                el.style.setProperty('--lr', '0px');
+                el.classList.remove('is-wet');
             }
             document.addEventListener('pointerover', e => {
                 const el = e.target.closest && e.target.closest(SEL);
-                if (!el || el.contains(e.relatedTarget)) return;
-                prime(el);
-                // Start the drop where the pointer came in, with no travel, then let it swell.
-                el.classList.add('liquid-snap');
-                place(el, e);
-                void el.offsetWidth;
-                el.classList.remove('liquid-snap');
-                if (e.pointerType === 'mouse') el.classList.add('is-wet');
+                if (!el || el.contains(e.relatedTarget) || e.pointerType !== 'mouse') return;
+                fill(el, e);
             });
-            document.addEventListener('pointermove', e => {
-                const el = e.target.closest && e.target.closest('.liquid.is-wet');
-                if (el) place(el, e);
-            }, { passive: true });
             document.addEventListener('pointerout', e => {
-                const el = e.target.closest && e.target.closest('.liquid');
+                const el = e.target.closest && e.target.closest('.liquid.is-wet');
                 if (!el || el.contains(e.relatedTarget)) return;
-                el.classList.remove('is-wet');
+                drain(el, e);
             });
+            // Touch has no hover: fill on the press so the tap still shows the active colour.
             document.addEventListener('pointerdown', e => {
+                if (e.pointerType === 'mouse') return;
                 const el = e.target.closest && e.target.closest(SEL);
-                if (!el || el.disabled) return;
-                prime(el);
-                const r = el.getBoundingClientRect();
-                const ring = document.createElement('span');
-                ring.className = 'liquid-ring';
-                ring.style.left = (e.clientX - r.left) + 'px';
-                ring.style.top = (e.clientY - r.top) + 'px';
-                el.appendChild(ring);
-                ring.addEventListener('animationend', () => ring.remove());
-                el.classList.remove('is-pressed');
-                void el.offsetWidth;
-                el.classList.add('is-pressed');
-                // A few drops thrown up and out, falling heavily.
-                const cs = getComputedStyle(el);
-                let tint = cs.backgroundColor;
-                if (!tint || tint === 'rgba(0, 0, 0, 0)' || tint === 'transparent') tint = cs.color;
-                for (let i = 0; i < 6; i++) {
-                    const d = document.createElement('span');
-                    d.className = 'liquid-drop';
-                    d.style.background = tint;
-                    d.style.left = e.clientX + 'px';
-                    d.style.top = e.clientY + 'px';
-                    const size = 4 + Math.random() * 5;
-                    d.style.width = d.style.height = size + 'px';
-                    document.body.appendChild(d);
-                    const ang = -Math.PI / 2 + (Math.random() - 0.5) * 2.2;
-                    const v = 70 + Math.random() * 70;
-                    const dx = Math.cos(ang) * v, dy = Math.sin(ang) * v;
-                    d.animate([
-                        { transform: 'translate(0,0) scale(1)', opacity: 1 },
-                        { transform: `translate(${dx * 0.7}px, ${dy * 0.7}px) scale(1.1)`, opacity: 1, offset: 0.35 },
-                        { transform: `translate(${dx}px, ${dy + 90}px) scale(0.5, 0.8)`, opacity: 0 }
-                    ], { duration: 700 + Math.random() * 250, easing: 'cubic-bezier(0.25, 0.6, 0.5, 1)' })
-                        .onfinish = () => d.remove();
-                }
-            });
-            document.addEventListener('animationend', e => {
-                if (e.animationName === 'liquidJelly') e.target.classList.remove('is-pressed');
+                if (!el) return;
+                fill(el, e);
+                const end = () => { setTimeout(() => drain(el, e), 350); };
+                el.addEventListener('pointerup', end, { once: true });
+                el.addEventListener('pointercancel', end, { once: true });
             });
         })();
 
