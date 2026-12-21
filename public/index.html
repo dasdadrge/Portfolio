@@ -6,6 +6,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>David Lopez — UX/UI &amp; Immersive Reality Designer</title>
     <meta name="description" content="User-centered product designer. I turn complex user pain points into intuitive, high-fidelity digital experiences.">
+    <meta name="theme-color" content="#0B0C0E">
+    <link rel="canonical" href="https://davidlopezcruz.site/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://davidlopezcruz.site/">
+    <meta property="og:title" content="David Lopez — UX/UI Designer">
+    <meta property="og:description" content="Five case studies, from research to shipped code: MADA, Kebab Gourmet, Brío, Bote and TripMate.">
+    <meta property="og:image" content="https://davidlopezcruz.site/images/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Fraunces:ital,opsz,SOFT,WONK,wght@0,9..144,0..100,0..1,100..900;1,9..144,0..100,0..1,100..900&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
@@ -1780,6 +1790,36 @@
             z-index: 2;
         }
 
+        /* Recorded app videos: the screen keeps the recording's own shape, nothing cropped */
+        .laptop-screen--app { aspect-ratio: 16 / 10; }
+        .duo-phone--video { width: 196px; }
+        .duo-phone--video .duo-phone-body { aspect-ratio: auto; border-radius: 30px; }
+        .duo-phone--video .duo-phone-screen {
+            height: auto;
+            aspect-ratio: 393 / 852;
+            border-radius: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            background: var(--bar, #FFFFFF);
+        }
+        .duo-phone--video video { width: 100%; aspect-ratio: 393 / 798; height: auto; display: block; object-fit: cover; }
+        .duo-phone--video .duo-phone-notch { top: 14px; width: 54px; height: 15px; }
+        .case-concept-tag {
+            display: inline-block;
+            font-family: var(--font-ui);
+            font-size: 0.68rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 0.3rem 0.6rem;
+            border-radius: 100px;
+            border: 1px solid currentColor;
+            color: var(--case-accent);
+            margin-left: 0.6rem;
+            vertical-align: middle;
+        }
+        .case-concept-text { max-width: 62ch; color: var(--muted-color); line-height: 1.65; margin: 0 0 1.6rem; font-size: 0.95rem; }
+
         .duo-label {
             font-family: var(--font-ui);
             font-size: 0.72rem;
@@ -2115,6 +2155,10 @@
             .duo-phone-body { border-radius: 20px; padding: 4px; }
             .duo-phone-screen { border-radius: 16px; }
             .duo-phone-notch { width: 34px; height: 10px; top: 9px; }
+            .duo-phone--video { width: 150px; }
+            .duo-phone--video .duo-phone-body { border-radius: 24px; padding: 5px; }
+            .duo-phone--video .duo-phone-screen { border-radius: 20px; }
+            .duo-phone--video .duo-phone-notch { top: 11px; width: 40px; height: 11px; }
 
             .contact-section { padding: 5rem 6% 4rem; scroll-margin-top: 4.5rem; }
             .contact-lead { font-size: 0.98rem; margin-bottom: 2rem; }
@@ -2906,7 +2950,7 @@
                     <div class="laptop-stage">
                         <div class="hero-laptop" id="hero-laptop">
                             <div class="hero-laptop-screen">
-                                <video id="hero-video" muted loop playsinline preload="auto"
+                                <video id="hero-video" muted loop playsinline preload="none"
                                     aria-label="Kebab Gourmet desktop landing page">
                                     <source src="videos/kebab-landing.mp4" type="video/mp4">
                                 </video>
@@ -3152,7 +3196,7 @@
             <div class="device-duo">
                 <div class="duo-laptop">
                     <div class="laptop-screen">
-                        <!-- preload="none" + play only while on screen: 6.3 MB should not
+                        <!-- preload="none" + play only while on screen: the video should not
                              download for someone who never scrolls this far. -->
                         <video id="kebab-video" muted loop playsinline preload="none"
                             aria-label="Kebab Gourmet landing page walkthrough">
@@ -3179,6 +3223,30 @@
             <span class="live-dot" aria-hidden="true"></span>
             <span data-lang="en">Visit the live site →</span><span data-lang="es">Ver la web en funcionamiento →</span>
         </a>
+
+        <div class="case-embed">
+            <h3><span data-lang="en">Rebrand proposal: Zahir Döner<span class="case-concept-tag">Concept</span></span><span data-lang="es">Propuesta de rebranding: Zahir Döner<span class="case-concept-tag">Concepto</span></span></h3>
+            <p class="case-concept-text"><span data-lang="en">After shipping the site I redid the brand and the site as a proposal, under an invented name, Zahir Döner, so as not to use the shop's own mark. The menu and prices are the real ones. The dürüm photos are AI-made. Measured against the shipped site: data before the page finishes loading went from 3,846 KB to 116 KB, the weakest text contrast from 1.98:1 to 5.44:1 and the smallest tap target from about 24 px to 44 px.</span><span data-lang="es">Después de publicar la web rehice la marca y la web como propuesta, con un nombre inventado, Zahir Döner, para no usar la marca del local. La carta y los precios son los reales. Las fotos del dürüm están hechas con IA. Comparado con la web publicada: lo que se descarga antes de que termine de cargar pasó de 3.846 KB a 116 KB, el contraste de texto más bajo de 1,98:1 a 5,44:1 y el botón más pequeño de unos 24 px a 44 px.</span></p>
+            <div class="device-duo">
+                <div class="duo-laptop">
+                    <div class="laptop-screen laptop-screen--app">
+                        <video class="duo-video" muted loop playsinline preload="none" poster="videos/zahir-app-mac-es.jpg" aria-label="Zahir Döner: la web en escritorio"><source src="videos/zahir-app-mac-es.mp4" type="video/mp4"></video>
+                    </div>
+                    <div class="laptop-base"></div>
+                    <p class="duo-label"><span data-lang="en">Desktop</span><span data-lang="es">Escritorio</span></p>
+                </div>
+                <div class="duo-phone duo-phone--video">
+                    <div class="duo-phone-body">
+                        <div class="duo-phone-notch"></div>
+                        <div class="duo-phone-screen" style="--bar:#FFF8ED">
+                        <video class="duo-video" muted loop playsinline preload="none" poster="videos/zahir-app-iphone-es.jpg" aria-label="Zahir Döner: la web en el móvil"><source src="videos/zahir-app-iphone-es.mp4" type="video/mp4"></video>
+                        </div>
+                    </div>
+                    <p class="duo-label"><span data-lang="en">Mobile</span><span data-lang="es">Móvil</span></p>
+                </div>
+            </div>
+            <p class="embed-note"><span data-lang="en">Screen recording of the working site, in Spanish. Scroll opens the dürüm, then a dish is built and an order prepared. Nothing is sent: the number is made up.</span><span data-lang="es">Grabación de la web funcionando. Al bajar se abre el dürüm, luego se monta un plato y se prepara un pedido. No se envía nada: el número es inventado.</span></p>
+        </div>
     </section>
 
     <section class="case" id="case-brio" style="--case-accent:#FF4D2E">
@@ -3246,6 +3314,31 @@
             <div class="case-stat"><b>157</b><span><span data-lang="en">Commits in 7 weeks</span><span data-lang="es">Commits en 7 semanas</span></span></div>
             <div class="case-stat"><b><span data-lang="en">2,056</span><span data-lang="es">2.056</span></b><span><span data-lang="en">Exercises with muscle map</span><span data-lang="es">Ejercicios con mapa muscular</span></span></div>
             <div class="case-stat"><b>90</b><span><span data-lang="en">Interface components</span><span data-lang="es">Componentes de interfaz propios</span></span></div>
+        </div>
+
+        <div class="case-embed">
+            <h3><span data-lang="en">How it works, recorded from the app</span><span data-lang="es">Así funciona, grabado de la app</span></h3>
+            <div class="device-duo">
+                <div class="duo-laptop">
+                    <div class="laptop-screen laptop-screen--app">
+                        <video class="duo-video" data-lang="es" muted loop playsinline preload="none" poster="videos/brio-app-mac-es.jpg" aria-label="Brío: la app en escritorio"><source src="videos/brio-app-mac-es.mp4" type="video/mp4"></video>
+                        <video class="duo-video" data-lang="en" muted loop playsinline preload="none" poster="videos/brio-app-mac-en.jpg" aria-label="Brío: la app en escritorio"><source src="videos/brio-app-mac-en.mp4" type="video/mp4"></video>
+                    </div>
+                    <div class="laptop-base"></div>
+                    <p class="duo-label"><span data-lang="en">Desktop</span><span data-lang="es">Escritorio</span></p>
+                </div>
+                <div class="duo-phone duo-phone--video">
+                    <div class="duo-phone-body">
+                        <div class="duo-phone-notch"></div>
+                        <div class="duo-phone-screen" style="--bar:#EECED0">
+                        <video class="duo-video" data-lang="es" muted loop playsinline preload="none" poster="videos/brio-app-iphone-es.jpg" aria-label="Brío: la app en el móvil"><source src="videos/brio-app-iphone-es.mp4" type="video/mp4"></video>
+                        <video class="duo-video" data-lang="en" muted loop playsinline preload="none" poster="videos/brio-app-iphone-en.jpg" aria-label="Brío: la app en el móvil"><source src="videos/brio-app-iphone-en.mp4" type="video/mp4"></video>
+                        </div>
+                    </div>
+                    <p class="duo-label"><span data-lang="en">Mobile</span><span data-lang="es">Móvil</span></p>
+                </div>
+            </div>
+            <p class="embed-note"><span data-lang="en">Real screen recording of the running app, on my own account. Friends' names and the league code are swapped for made-up ones, and nothing gets saved.</span><span data-lang="es">Grabación real de la app funcionando, con mi propia cuenta. Los nombres de los amigos y el código de la liga están cambiados por otros inventados, y no se guarda nada.</span></p>
         </div>
 
         <div class="case-embed case-embed-wide">
@@ -3326,6 +3419,31 @@
             <div class="case-stat"><b>48</b><span><span data-lang="en">Commits in 4 weeks</span><span data-lang="es">Commits en 4 semanas</span></span></div>
             <div class="case-stat"><b>35</b><span><span data-lang="en">Test phrases for the voice parser</span><span data-lang="es">Frases de prueba del parser de voz</span></span></div>
             <div class="case-stat"><b>1</b><span><span data-lang="en">Daily user so far: me</span><span data-lang="es">Usuario diario por ahora: yo</span></span></div>
+        </div>
+
+        <div class="case-embed">
+            <h3><span data-lang="en">How it works, recorded from the app</span><span data-lang="es">Así funciona, grabado de la app</span></h3>
+            <div class="device-duo">
+                <div class="duo-laptop">
+                    <div class="laptop-screen laptop-screen--app">
+                        <video class="duo-video" data-lang="es" muted loop playsinline preload="none" poster="videos/bote-app-mac-es.jpg" aria-label="Bote: la app en escritorio"><source src="videos/bote-app-mac-es.mp4" type="video/mp4"></video>
+                        <video class="duo-video" data-lang="en" muted loop playsinline preload="none" poster="videos/bote-app-mac-en.jpg" aria-label="Bote: la app en escritorio"><source src="videos/bote-app-mac-en.mp4" type="video/mp4"></video>
+                    </div>
+                    <div class="laptop-base"></div>
+                    <p class="duo-label"><span data-lang="en">Desktop</span><span data-lang="es">Escritorio</span></p>
+                </div>
+                <div class="duo-phone duo-phone--video">
+                    <div class="duo-phone-body">
+                        <div class="duo-phone-notch"></div>
+                        <div class="duo-phone-screen" style="--bar:#EAE8E4">
+                        <video class="duo-video" data-lang="es" muted loop playsinline preload="none" poster="videos/bote-app-iphone-es.jpg" aria-label="Bote: la app en el móvil"><source src="videos/bote-app-iphone-es.mp4" type="video/mp4"></video>
+                        <video class="duo-video" data-lang="en" muted loop playsinline preload="none" poster="videos/bote-app-iphone-en.jpg" aria-label="Bote: la app en el móvil"><source src="videos/bote-app-iphone-en.mp4" type="video/mp4"></video>
+                        </div>
+                    </div>
+                    <p class="duo-label"><span data-lang="en">Mobile</span><span data-lang="es">Móvil</span></p>
+                </div>
+            </div>
+            <p class="embed-note"><span data-lang="en">Real screen recording of the running app, with a demo account, test data and made-up names.</span><span data-lang="es">Grabación real de la app funcionando, con una cuenta de prueba, datos de prueba y nombres inventados.</span></p>
         </div>
 
         <div class="case-embed case-embed-wide">
@@ -4320,6 +4438,21 @@
                 facade.replaceWith(iframe);
             });
         });
+
+        /* ---------- Recorded app videos: each one plays only while it is on screen ---------- */
+        const appVideos = document.querySelectorAll('video.duo-video');
+        if (appVideos.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            const watcher = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    const v = entry.target;
+                    // the other language's copy is display:none and never intersects
+                    if (entry.isIntersecting) v.play().catch(() => {}); else v.pause();
+                });
+            }, { threshold: 0.35 });
+            appVideos.forEach(v => watcher.observe(v));
+        } else {
+            appVideos.forEach(v => { v.controls = true; });
+        }
 
         /* ---------- Case study video: only runs while it is on screen ---------- */
         const kebabVideo = document.getElementById('kebab-video');
