@@ -1279,7 +1279,16 @@
 
         .contact-mail:hover { border-bottom-color: var(--alabaster); transform: translateY(-2px); }
 
-        .contact-alt-links { margin-top: 2rem; }
+        .contact-alt-links { margin-top: 2rem; gap: 0.6rem; }
+        /* The contact section is where the page asks for the call, so its buttons get
+           a full-size target and type instead of the compact chips in the header panel. */
+        .contact-alt-links .mail-btn {
+            min-height: 44px;
+            padding: 0.6rem 1.15rem 0.6rem 0.95rem;
+            gap: 0.55rem;
+            font-size: 0.85rem;
+        }
+        .contact-alt-links .mail-btn svg { width: 18px; height: 18px; }
 
         .contact-meta {
             display: flex;
@@ -1440,6 +1449,13 @@
             transform: translateY(-3px);
             box-shadow: 0 18px 44px rgba(0, 0, 0, 0.6);
         }
+
+        /* Show first, tell after: the way into the full case sits under the title, and the
+           most visual piece comes straight after it. The same link closes the case. */
+        .case-cta { margin: -1rem 0 0; }
+        .case-cta .case-link { margin-top: 0; }
+        .case-cta + .case-embed { margin-top: 3rem; }
+        .case-embed + .case-grid { margin-top: 4rem; }
 
         /* Live pulse for the one project that is a real, running product. */
         .live-dot {
@@ -1704,6 +1720,34 @@
         }
         .duo-phone--video video { width: 100%; aspect-ratio: 393 / 798; height: auto; display: block; object-fit: cover; }
         .duo-phone--video .duo-phone-notch { top: 14px; width: 54px; height: 15px; }
+        /* The recording starts below the status bar. The band above it is painted each
+           frame from the video's own top row, so it matches whatever the app shows there
+           (a sheet's dark scrim included), and carries a real status bar on top. */
+        .duo-phone--video .duo-phone-screen { position: relative; }
+        .duo-bar {
+            position: absolute;
+            inset: 0 0 auto 0;
+            height: calc(100% * 54 / 852);
+            width: 100%;
+            display: block;
+            pointer-events: none;
+        }
+        .duo-status {
+            position: absolute;
+            inset: 0 0 auto 0;
+            height: calc(100% * 54 / 852);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 3px 9% 0 11%;
+            font: 600 10px/1 -apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif;
+            color: #0A0A0A;
+            pointer-events: none;
+            transition: color 0.25s;
+        }
+        .duo-status.is-light { color: #FFFFFF; }
+        .duo-status svg { display: block; height: 8px; width: auto; }
+        .duo-status .icons { display: flex; gap: 3px; align-items: center; }
         .case-concept-tag {
             display: inline-block;
             font-family: var(--font-ui);
@@ -2517,6 +2561,67 @@
             border-radius: 4px;
         }
 
+        /* ---------- The index has to look pressable ----------
+           A caption says what the list is for; each row fills with its project's colour
+           like the other buttons; the hollow marker turns into an arrow on hover; and the
+           first time the list comes into view the rows nudge in one after another. */
+        .hero-index::before {
+            content: attr(data-hint);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.85rem 0 0.35rem;
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--ink-3);
+        }
+        .ix-btn {
+            border-radius: 10px;
+            padding-right: 0.6rem;
+        }
+        .ix-btn.liquid { --fill: var(--row-accent, var(--ink)); --fill-ink: var(--row-ink, var(--paper)); }
+        .ix-btn.is-on { background: color-mix(in srgb, var(--accent-paper) 7%, transparent); }
+        .ix-mark {
+            display: grid;
+            place-items: center;
+            font-size: 0;
+            line-height: 1;
+            transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease,
+                        width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), height 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+                        font-size 0.2s ease;
+        }
+        .ix-mark::after { content: '\2192'; color: var(--paper); }
+        .ix-btn:not(.is-on):hover .ix-mark {
+            width: 26px;
+            height: 26px;
+            font-size: 0.85rem;
+            background: var(--ink);
+            border-color: var(--ink);
+            transform: none;
+        }
+        .hero-index.ix-intro .ix-btn {
+            animation: ixNudge 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+            animation-delay: calc(var(--row) * 120ms);
+        }
+        .hero-index.ix-intro .ix-btn:not(.is-on) .ix-mark {
+            animation: ixPing 0.9s ease both;
+            animation-delay: calc(var(--row) * 120ms + 200ms);
+        }
+        @keyframes ixNudge {
+            0%   { translate: 0 0; }
+            35%  { translate: 10px 0; }
+            100% { translate: 0 0; }
+        }
+        @keyframes ixPing {
+            0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--row-accent, var(--ink)) 45%, transparent); }
+            40%      { box-shadow: 0 0 0 7px color-mix(in srgb, var(--row-accent, var(--ink)) 0%, transparent); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .hero-index.ix-intro .ix-btn, .hero-index.ix-intro .ix-mark { animation: none; }
+        }
+
         /* ---------- Small labels on the onyx sections ----------
            Both of these were set in colours that fail against the page. The case accent is
            recomputed per section in JS, because MADA's #2E5BFF only reaches 3.79:1 here. */
@@ -2538,12 +2643,74 @@
 
         /* A standalone link is a pointer target, not a word inside a sentence, so it needs
            a box you can actually hit. 24x24 is the WCAG 2.5.8 minimum. */
-        .contact-alt-links a,
+        .contact-alt-links a:not(.mail-btn),
         .contact-meta a,
         .case-embed a:not(.launch-btn) {
             display: inline-block;
             padding: 0.4rem 0;
             min-height: 24px;
+        }
+
+        /* ---------- Liquid buttons ----------
+           Each button carries a copy of its own label on a layer painted in the colour of
+           its active state (--fill, with --fill-ink for the text). The layer is clipped
+           to a blob: on hover a drop of it follows the pointer, lagging and stretching
+           like something dense; on press the drop floods the whole button, holds, and
+           drains. Hover and press are the same liquid, so what the drop shows is what
+           the click will give. */
+        @property --lx { syntax: '<length>'; inherits: true; initial-value: 0px; }
+        @property --ly { syntax: '<length>'; inherits: true; initial-value: 0px; }
+        @property --lrx { syntax: '<length>'; inherits: true; initial-value: 0px; }
+        @property --lry { syntax: '<length>'; inherits: true; initial-value: 0px; }
+        .liquid {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            -webkit-tap-highlight-color: transparent;
+            --fill: var(--alabaster);
+            --fill-ink: var(--onyx);
+        }
+        .liquid-layer {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            border-radius: inherit;
+            background: var(--fill);
+            color: var(--fill-ink);
+            clip-path: ellipse(var(--lrx) var(--lry) at var(--lx) var(--ly));
+            transition: --lx 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+                        --ly 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+                        --lrx 0.6s cubic-bezier(0.3, 1.25, 0.5, 1),
+                        --lry 0.6s cubic-bezier(0.3, 1.25, 0.5, 1);
+        }
+        .liquid-layer * { color: inherit !important; border-color: currentColor !important; }
+        .liquid.is-full .liquid-layer {
+            transition: --lx 0.9s cubic-bezier(0.25, 0.8, 0.3, 1),
+                        --ly 0.9s cubic-bezier(0.25, 0.8, 0.3, 1),
+                        --lrx 0.9s cubic-bezier(0.25, 0.8, 0.3, 1),
+                        --lry 0.9s cubic-bezier(0.25, 0.8, 0.3, 1);
+        }
+        .liquid.is-draining .liquid-layer {
+            transition: --lrx 0.8s cubic-bezier(0.55, 0, 0.7, 0.2),
+                        --lry 0.8s cubic-bezier(0.55, 0, 0.7, 0.2),
+                        --lx 0.8s ease, --ly 0.8s ease;
+        }
+        .liquid.liquid-snap .liquid-layer { transition: none; }
+        /* the liquid is the hover now, so the old instant background swaps stand down */
+        .resume-pill.liquid:hover { background: rgba(229, 228, 226, 0.06); color: var(--muted-color); }
+        html[data-surface="paper"] .resume-pill.liquid:hover { background: rgba(22, 21, 15, 0.035); color: var(--ink-2, var(--ink)); }
+        .mail-btn.liquid:hover { background: rgba(229, 228, 226, 0.04); }
+        .case-link.liquid { --fill: var(--case-accent-text, var(--case-accent, var(--alabaster))); }
+        .contact-btn.liquid, .send-btn.liquid { --fill: var(--alabaster); --fill-ink: var(--onyx); }
+        .liquid-layer .plus-icon { background: var(--fill-ink) !important; color: var(--fill) !important; }
+        /* On paper (hero and its header) the active colour is ink, not light. */
+        html[data-surface="paper"] .resume-pill.liquid,
+        html[data-surface="paper"] .contact-btn.liquid,
+        .hero .primary-btn.liquid { --fill: var(--ink); --fill-ink: var(--paper); }
+        .liquid:active { scale: 0.97; transition: scale 0.12s ease; }
+        @media (prefers-reduced-motion: reduce) {
+            .liquid-layer { transition: none !important; }
         }
 
         /* ---------- Paper to screen ---------- */
@@ -2563,6 +2730,50 @@
         }
 
         .case:first-of-type { border-top: 0; }
+
+        /* ---------- One case at a time ----------
+           Four full case studies stacked made the page endless. The tabs pick which one
+           is on screen; the rest stay in the markup, hidden, so links and search still work. */
+        .case[hidden] { display: none; }
+        .case { border-top: 0; padding-top: 4.5rem; }
+        .case-tabs {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding: 0.75rem clamp(1.25rem, 4vw, 4rem);
+            background: var(--onyx);
+            border-bottom: 1px solid rgba(229, 228, 226, 0.08);
+            scroll-margin-top: 7.5rem;
+        }
+        .case-tabs::-webkit-scrollbar { display: none; }
+        .case-tab {
+            flex: 0 0 auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            min-height: 44px;
+            padding: 0.45rem 1rem 0.45rem 0.5rem;
+            border-radius: 999px;
+            border: 1px solid rgba(229, 228, 226, 0.16);
+            background: transparent;
+            color: var(--muted-color);
+            font-family: var(--font-ui);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s, border-color 0.2s;
+        }
+        .case-tab img { width: 28px; height: 28px; border-radius: 8px; object-fit: contain; display: block; }
+        .case-tab:hover { color: var(--alabaster); border-color: rgba(229, 228, 226, 0.35); }
+        .case-tab[aria-selected="true"] {
+            background: var(--alabaster);
+            border-color: var(--alabaster);
+            color: var(--onyx);
+        }
+        .case-tab:focus-visible { outline: 2px solid var(--alabaster); outline-offset: 2px; }
 
         /* ---------- Tablet ---------- */
         @media (max-width: 1100px) {
@@ -2719,7 +2930,7 @@
             <nav class="nav glass">
                 <span class="nav-pill" id="nav-pill" aria-hidden="true"></span>
                 <a href="#hero" class="nav-item active"><span data-lang="en">Projects</span><span data-lang="es">Proyectos</span></a>
-                <a href="#case-mada" class="nav-item"><span data-lang="en">Case Studies</span><span data-lang="es">Casos</span></a>
+                <a href="#case-tabs" class="nav-item"><span data-lang="en">Case Studies</span><span data-lang="es">Casos</span></a>
                 <a href="#contact" class="nav-item"><span data-lang="en">Contact</span><span data-lang="es">Contacto</span></a>
             </nav>
             <button class="lang-toggle glass" id="lang-toggle" aria-label="Change language"></button>
@@ -2870,6 +3081,7 @@
         <span class="seam-label"><span data-lang="en">The case studies</span><span data-lang="es">Los casos</span></span>
         <span class="seam-count" id="seam-count"></span>
     </div>
+    <div class="case-tabs" id="case-tabs" role="tablist" aria-label="Case studies"></div>
 
     <section class="case" id="case-mada" style="--case-accent:#2E5BFF">
         <div class="case-head">
@@ -2879,6 +3091,27 @@
                 <h2>MADA</h2>
                 <p class="case-meta"><span data-lang="en">C2C circular fashion · Gulf region · 2026 · End-to-end UX/UI, Double Diamond</span><span data-lang="es">Moda circular C2C · Golfo Pérsico · 2026 · UX/UI de principio a fin, Doble Diamante</span></p>
             </div>
+        </div>
+
+        <div class="case-cta">
+            <a class="case-link case-link--top" href="https://www.figma.com/proto/qSphxBJ6dGsOYSyLQ6T1Yc/MADA?node-id=12-817&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=12%3A561&amp;starting-point-node-id=12%3A817" target="_blank" rel="noopener"><span data-lang="en">Open full screen in Figma →</span><span data-lang="es">Abrir a pantalla completa en Figma →</span></a>
+        </div>
+
+        <div class="case-embed">
+            <h3><span data-lang="en">Interactive prototype</span><span data-lang="es">Prototipo interactivo</span></h3>
+            <div class="embed-frame">
+                <!-- node-id MUST equal starting-point-node-id or the embed opens wherever the
+                     link was copied from instead of at the first frame. -->
+                <button class="embed-facade"
+                    style="--logo:url('images/projects/mada-logo.png')"
+                    data-title="MADA interactive prototype"
+                    data-src="https://embed.figma.com/proto/qSphxBJ6dGsOYSyLQ6T1Yc/MADA?node-id=12-817&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=12%3A561&amp;starting-point-node-id=12%3A817&amp;embed-host=share">
+                    <span class="embed-play">▶</span>
+                    <span class="embed-cta"><span data-lang="en">Launch the prototype</span><span data-lang="es">Abrir el prototipo</span></span>
+                    <span class="embed-sub"><span data-lang="en">Opens the Figma player in place</span><span data-lang="es">Se abre aquí mismo, sin salir</span></span>
+                </button>
+            </div>
+            <p class="embed-note"><span data-lang="en">Click through the buy and sell flows. This is the same build the ten usability testers used.</span><span data-lang="es">Recorre los flujos de compra y venta. Es la misma versión que usaron los diez participantes del test.</span></p>
         </div>
 
         <div class="case-grid">
@@ -2928,23 +3161,6 @@
             <div class="case-stat"><b>19</b><span><span data-lang="en">Pages of documented process</span><span data-lang="es">Páginas de proceso documentado</span></span></div>
         </div>
 
-        <div class="case-embed">
-            <h3><span data-lang="en">Interactive prototype</span><span data-lang="es">Prototipo interactivo</span></h3>
-            <div class="embed-frame">
-                <!-- node-id MUST equal starting-point-node-id or the embed opens wherever the
-                     link was copied from instead of at the first frame. -->
-                <button class="embed-facade"
-                    style="--logo:url('images/projects/mada-logo.png')"
-                    data-title="MADA interactive prototype"
-                    data-src="https://embed.figma.com/proto/qSphxBJ6dGsOYSyLQ6T1Yc/MADA?node-id=12-817&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=12%3A561&amp;starting-point-node-id=12%3A817&amp;embed-host=share">
-                    <span class="embed-play">▶</span>
-                    <span class="embed-cta"><span data-lang="en">Launch the prototype</span><span data-lang="es">Abrir el prototipo</span></span>
-                    <span class="embed-sub"><span data-lang="en">Opens the Figma player in place</span><span data-lang="es">Se abre aquí mismo, sin salir</span></span>
-                </button>
-            </div>
-            <p class="embed-note"><span data-lang="en">Click through the buy and sell flows. This is the same build the ten usability testers used.</span><span data-lang="es">Recorre los flujos de compra y venta. Es la misma versión que usaron los diez participantes del test.</span></p>
-        </div>
-
         <a class="case-link" href="https://www.figma.com/proto/qSphxBJ6dGsOYSyLQ6T1Yc/MADA?node-id=12-817&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=12%3A561&amp;starting-point-node-id=12%3A817" target="_blank" rel="noopener"><span data-lang="en">Open full screen in Figma →</span><span data-lang="es">Abrir a pantalla completa en Figma →</span></a>
     </section>
 
@@ -2956,6 +3172,35 @@
                 <h2>Zahir Döner</h2>
                 <p class="case-meta"><span data-lang="en">Ordering website redesign · Aljarafe, Sevilla · 2026 · UX audit, concept brand and build</span><span data-lang="es">Rediseño de una web de pedidos · Aljarafe, Sevilla · 2026 · Auditoría UX, marca de concepto y maquetación</span></p>
             </div>
+        </div>
+
+        <div class="case-cta">
+            <a class="case-link case-link--top" href="case-studies/zahir-case-study.pdf" target="_blank" rel="noopener">
+                <span data-lang="en">Read the full case study (PDF, in Spanish) →</span><span data-lang="es">Leer el case study completo (PDF) →</span>
+            </a>
+        </div>
+
+        <div class="case-embed">
+            <h3><span data-lang="en">How it works, recorded from the site</span><span data-lang="es">Así funciona, grabado de la web</span></h3>
+            <div class="device-duo">
+                <div class="duo-laptop">
+                    <div class="laptop-screen laptop-screen--app">
+                        <video class="duo-video" muted loop playsinline preload="none" poster="videos/zahir-app-mac-es.jpg" aria-label="Zahir Döner: la web en escritorio"><source src="videos/zahir-app-mac-es.mp4" type="video/mp4"></video>
+                    </div>
+                    <div class="laptop-base"></div>
+                    <p class="duo-label"><span data-lang="en">Desktop</span><span data-lang="es">Escritorio</span></p>
+                </div>
+                <div class="duo-phone duo-phone--video">
+                    <div class="duo-phone-body">
+                        <div class="duo-phone-notch"></div>
+                        <div class="duo-phone-screen" style="--bar:#FFF8ED">
+                        <video class="duo-video" muted loop playsinline preload="none" poster="videos/zahir-app-iphone-es.jpg" aria-label="Zahir Döner: la web en el móvil"><source src="videos/zahir-app-iphone-es.mp4" type="video/mp4"></video>
+                        </div>
+                    </div>
+                    <p class="duo-label"><span data-lang="en">Mobile</span><span data-lang="es">Móvil</span></p>
+                </div>
+            </div>
+            <p class="embed-note"><span data-lang="en">Screen recording of the working site, in Spanish. Scroll opens the dürüm, then a dish is built and an order prepared. Nothing is sent: the number is made up.</span><span data-lang="es">Grabación de la web funcionando. Al bajar se abre el dürüm, luego se monta un plato y se prepara un pedido. No se envía nada: el número es inventado.</span></p>
         </div>
 
         <div class="case-grid">
@@ -3016,29 +3261,6 @@
             <div class="case-stat"><b>44 px</b><span><span data-lang="en">Smallest tap target, up from 24 px</span><span data-lang="es">Botón más pequeño, antes 24 px</span></span></div>
         </div>
 
-        <div class="case-embed">
-            <h3><span data-lang="en">How it works, recorded from the site</span><span data-lang="es">Así funciona, grabado de la web</span></h3>
-            <div class="device-duo">
-                <div class="duo-laptop">
-                    <div class="laptop-screen laptop-screen--app">
-                        <video class="duo-video" muted loop playsinline preload="none" poster="videos/zahir-app-mac-es.jpg" aria-label="Zahir Döner: la web en escritorio"><source src="videos/zahir-app-mac-es.mp4" type="video/mp4"></video>
-                    </div>
-                    <div class="laptop-base"></div>
-                    <p class="duo-label"><span data-lang="en">Desktop</span><span data-lang="es">Escritorio</span></p>
-                </div>
-                <div class="duo-phone duo-phone--video">
-                    <div class="duo-phone-body">
-                        <div class="duo-phone-notch"></div>
-                        <div class="duo-phone-screen" style="--bar:#FFF8ED">
-                        <video class="duo-video" muted loop playsinline preload="none" poster="videos/zahir-app-iphone-es.jpg" aria-label="Zahir Döner: la web en el móvil"><source src="videos/zahir-app-iphone-es.mp4" type="video/mp4"></video>
-                        </div>
-                    </div>
-                    <p class="duo-label"><span data-lang="en">Mobile</span><span data-lang="es">Móvil</span></p>
-                </div>
-            </div>
-            <p class="embed-note"><span data-lang="en">Screen recording of the working site, in Spanish. Scroll opens the dürüm, then a dish is built and an order prepared. Nothing is sent: the number is made up.</span><span data-lang="es">Grabación de la web funcionando. Al bajar se abre el dürüm, luego se monta un plato y se prepara un pedido. No se envía nada: el número es inventado.</span></p>
-        </div>
-
         <a class="case-link" href="case-studies/zahir-case-study.pdf" target="_blank" rel="noopener">
             <span data-lang="en">Read the full case study (PDF, in Spanish) →</span><span data-lang="es">Leer el case study completo (PDF) →</span>
         </a>
@@ -3046,12 +3268,24 @@
 
     <section class="case" id="case-brio" style="--case-accent:#FF4D2E">
         <div class="case-head">
-            <div class="case-logo"><img src="images/projects/brio-logo.png" alt="Brío"></div>
+            <div class="case-logo"><img src="images/projects/brio-logo.webp" alt="Brío"></div>
             <div>
                 <span class="case-index">Case study 03</span>
                 <h2>Brío</h2>
                 <p class="case-meta"><span data-lang="en">Fitness and nutrition PWA · Spain · 2026 · Whole product: research, UX/UI and code</span><span data-lang="es">PWA de entreno y nutrición · España · 2026 · Producto entero: research, UX/UI y código</span></p>
             </div>
+        </div>
+
+        <div class="case-cta">
+            <a class="case-link case-link--top" data-lang="es" href="case-studies/brio-case-study.pdf" target="_blank" rel="noopener">Leer el case study completo (PDF) →</a>
+            <a class="case-link case-link--top" data-lang="en" href="case-studies/brio-case-study-en.pdf" target="_blank" rel="noopener">Read the full case study (PDF) →</a>
+        </div>
+
+        <div class="case-embed case-embed-wide">
+            <h3><span data-lang="en">The main mechanics in 30 seconds</span><span data-lang="es">Las mecánicas principales en 30 segundos</span></h3>
+            <div class="case-video" data-lang="es"><video controls muted playsinline preload="none" poster="videos/brio-es-poster.jpg" aria-label="Brío: las mecánicas principales"><source src="videos/brio-es-720.mp4" type="video/mp4" media="(max-width: 800px)"><source src="videos/brio-es-1080.mp4" type="video/mp4"></video></div>
+            <div class="case-video" data-lang="en"><video controls muted playsinline preload="none" poster="videos/brio-en-poster.jpg" aria-label="Brío: the main mechanics"><source src="videos/brio-en-720.mp4" type="video/mp4" media="(max-width: 800px)"><source src="videos/brio-en-1080.mp4" type="video/mp4"></video></div>
+            <p class="embed-note"><span data-lang="en">Interface recreated from the app, with demo data and made-up names.</span><span data-lang="es">Interfaz recreada a partir de la app, con datos de prueba y nombres inventados.</span></p>
         </div>
 
         <div class="case-grid">
@@ -3136,13 +3370,6 @@
             <p class="embed-note"><span data-lang="en">Real screen recording of the running app, on my own account. Friends' names and the league code are swapped for made-up ones, and nothing gets saved.</span><span data-lang="es">Grabación real de la app funcionando, con mi propia cuenta. Los nombres de los amigos y el código de la liga están cambiados por otros inventados, y no se guarda nada.</span></p>
         </div>
 
-        <div class="case-embed case-embed-wide">
-            <h3><span data-lang="en">The main mechanics in 30 seconds</span><span data-lang="es">Las mecánicas principales en 30 segundos</span></h3>
-            <div class="case-video" data-lang="es"><video controls muted playsinline preload="none" poster="videos/brio-es-poster.jpg" aria-label="Brío: las mecánicas principales"><source src="videos/brio-es-720.mp4" type="video/mp4" media="(max-width: 800px)"><source src="videos/brio-es-1080.mp4" type="video/mp4"></video></div>
-            <div class="case-video" data-lang="en"><video controls muted playsinline preload="none" poster="videos/brio-en-poster.jpg" aria-label="Brío: the main mechanics"><source src="videos/brio-en-720.mp4" type="video/mp4" media="(max-width: 800px)"><source src="videos/brio-en-1080.mp4" type="video/mp4"></video></div>
-            <p class="embed-note"><span data-lang="en">Interface recreated from the app, with demo data and made-up names.</span><span data-lang="es">Interfaz recreada a partir de la app, con datos de prueba y nombres inventados.</span></p>
-        </div>
-
         <a class="case-link" data-lang="es" href="case-studies/brio-case-study.pdf" target="_blank" rel="noopener">Leer el case study completo (PDF) →</a>
         <a class="case-link" data-lang="en" href="case-studies/brio-case-study-en.pdf" target="_blank" rel="noopener">Read the full case study (PDF) →</a>
     </section>
@@ -3155,6 +3382,18 @@
                 <h2>Bote</h2>
                 <p class="case-meta"><span data-lang="en">Money app for coaches · Spain · 2026 · Whole product: research, UX/UI and code</span><span data-lang="es">App de dinero para entrenadores · España · 2026 · Producto entero: research, UX/UI y código</span></p>
             </div>
+        </div>
+
+        <div class="case-cta">
+            <a class="case-link case-link--top" data-lang="es" href="case-studies/bote-case-study.pdf" target="_blank" rel="noopener">Leer el case study completo (PDF) →</a>
+            <a class="case-link case-link--top" data-lang="en" href="case-studies/bote-case-study-en.pdf" target="_blank" rel="noopener">Read the full case study (PDF) →</a>
+        </div>
+
+        <div class="case-embed case-embed-wide">
+            <h3><span data-lang="en">The main mechanics in 30 seconds</span><span data-lang="es">Las mecánicas principales en 30 segundos</span></h3>
+            <div class="case-video" data-lang="es"><video controls muted playsinline preload="none" poster="videos/bote-es-poster.jpg" aria-label="Bote: las mecánicas principales"><source src="videos/bote-es-720.mp4" type="video/mp4" media="(max-width: 800px)"><source src="videos/bote-es-1080.mp4" type="video/mp4"></video></div>
+            <div class="case-video" data-lang="en"><video controls muted playsinline preload="none" poster="videos/bote-en-poster.jpg" aria-label="Bote: the main mechanics"><source src="videos/bote-en-720.mp4" type="video/mp4" media="(max-width: 800px)"><source src="videos/bote-en-1080.mp4" type="video/mp4"></video></div>
+            <p class="embed-note"><span data-lang="en">Interface recreated from the app, with demo data and made-up names.</span><span data-lang="es">Interfaz recreada a partir de la app, con datos de prueba y nombres inventados.</span></p>
         </div>
 
         <div class="case-grid">
@@ -3238,13 +3477,6 @@
                 </div>
             </div>
             <p class="embed-note"><span data-lang="en">Real screen recording of the running app, with a demo account, test data and made-up names.</span><span data-lang="es">Grabación real de la app funcionando, con una cuenta de prueba, datos de prueba y nombres inventados.</span></p>
-        </div>
-
-        <div class="case-embed case-embed-wide">
-            <h3><span data-lang="en">The main mechanics in 30 seconds</span><span data-lang="es">Las mecánicas principales en 30 segundos</span></h3>
-            <div class="case-video" data-lang="es"><video controls muted playsinline preload="none" poster="videos/bote-es-poster.jpg" aria-label="Bote: las mecánicas principales"><source src="videos/bote-es-720.mp4" type="video/mp4" media="(max-width: 800px)"><source src="videos/bote-es-1080.mp4" type="video/mp4"></video></div>
-            <div class="case-video" data-lang="en"><video controls muted playsinline preload="none" poster="videos/bote-en-poster.jpg" aria-label="Bote: the main mechanics"><source src="videos/bote-en-720.mp4" type="video/mp4" media="(max-width: 800px)"><source src="videos/bote-en-1080.mp4" type="video/mp4"></video></div>
-            <p class="embed-note"><span data-lang="en">Interface recreated from the app, with demo data and made-up names.</span><span data-lang="es">Interfaz recreada a partir de la app, con datos de prueba y nombres inventados.</span></p>
         </div>
 
         <a class="case-link" data-lang="es" href="case-studies/bote-case-study.pdf" target="_blank" rel="noopener">Leer el case study completo (PDF) →</a>
@@ -3574,7 +3806,7 @@
                         ]
                     }
                 },
-                logo: 'images/projects/brio-logo.png',
+                logo: 'images/projects/brio-logo.webp',
                 // Cut from the app's own Hoy screen (demo account).
                 frags: {
                     f1: { src: 'images/frags/brio/anillos.png', look: 'plate',  tile: [180, 179] },
@@ -3860,6 +4092,16 @@
                 btn.setAttribute('aria-controls', 'hero-table');
                 btn.setAttribute('aria-selected', String(i === activeIndex));
                 btn.dataset.i = i;
+                btn.style.setProperty('--row-accent', p.accent);
+                {
+                    const c = p.accent.replace('#', '');
+                    const [r, g, b] = [0, 2, 4].map(k => parseInt(c.substr(k, 2), 16) / 255)
+                        .map(v => v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
+                    const L = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+                    // whichever of white and near-black reads better on the project colour
+                    btn.style.setProperty('--row-ink', (1.05 / (L + 0.05)) > ((L + 0.05) / 0.06) ? '#FFFFFF' : '#16150F');
+                }
+                btn.style.setProperty('--row', i);
                 // Selected state is carried by weight and by the marker, not by colour
                 // alone, so it survives a colour-blind reading and a greyscale print.
                 btn.innerHTML =
@@ -3871,7 +4113,22 @@
                 frag.appendChild(li);
             });
             indexEl.replaceChildren(frag);
+            indexEl.dataset.hint = LANG === 'es'
+                ? 'Elige un proyecto para verlo'
+                : 'Pick a project to see it';
             markIndex();
+        }
+
+        // The first time the index is on screen, the rows nudge in turn: a cue that
+        // they are things to press, not a table to read.
+        if (indexEl && 'IntersectionObserver' in window) {
+            const ixSeen = new IntersectionObserver(entries => {
+                if (!entries.some(e => e.isIntersecting)) return;
+                ixSeen.disconnect();
+                indexEl.classList.add('ix-intro');
+                setTimeout(() => indexEl.classList.remove('ix-intro'), 1800);
+            }, { threshold: 0.6 });
+            ixSeen.observe(indexEl);
         }
 
         function markIndex() {
@@ -3903,6 +4160,7 @@
             if (i === activeIndex && fromUser) return;
             activeIndex = i;
             const project = PROJECTS[i];
+            if (typeof showCase === 'function') showCase(i);
 
             markIndex();
             renderScreen(project);
@@ -3996,9 +4254,89 @@
         });
 
         viewCaseBtn.addEventListener('click', () => {
-            const section = document.getElementById('case-' + PROJECTS[activeIndex].key);
-            if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            showCase(activeIndex);
+            const tabs = document.getElementById('case-tabs');
+            if (tabs) tabs.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
+
+        /* ---------- Case tabs: only the chosen case is on the page ---------- */
+        var caseTabs = document.getElementById('case-tabs');
+        var caseShown = -1;
+        function renderCaseTabs() {
+            if (!caseTabs) return;
+            caseTabs.innerHTML = '';
+            PROJECTS.forEach((p, i) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'case-tab';
+                b.id = 'case-tab-' + p.key;
+                b.setAttribute('role', 'tab');
+                b.setAttribute('aria-controls', 'case-' + p.key);
+                b.dataset.i = i;
+                b.innerHTML = '<img src="' + p.logo + '" alt="" loading="lazy"><span></span>';
+                b.querySelector('span').textContent = p.name;
+                caseTabs.appendChild(b);
+            });
+            markCaseTabs();
+        }
+        function markCaseTabs() {
+            if (!caseTabs) return;
+            caseTabs.querySelectorAll('.case-tab').forEach((b, n) => {
+                const on = n === caseShown;
+                b.setAttribute('aria-selected', String(on));
+                b.tabIndex = on ? 0 : -1;
+            });
+        }
+        function showCase(i) {
+            i = (i + PROJECTS.length) % PROJECTS.length;
+            if (i === caseShown) return;
+            caseShown = i;
+            PROJECTS.forEach((p, n) => {
+                const sec = document.getElementById('case-' + p.key);
+                if (!sec) return;
+                sec.hidden = n !== i;
+                sec.setAttribute('role', 'tabpanel');
+                sec.setAttribute('aria-labelledby', 'case-tab-' + p.key);
+            });
+            markCaseTabs();
+        }
+        if (caseTabs) {
+            caseTabs.addEventListener('click', e => {
+                const b = e.target.closest('.case-tab');
+                if (!b) return;
+                const i = +b.dataset.i;
+                showCase(i);
+                setProject(i, true);
+                // Land on the top of the new case, not halfway down where the old one was.
+                if (caseTabs.getBoundingClientRect().top < 0) {
+                    caseTabs.scrollIntoView({ block: 'start' });
+                }
+            });
+            caseTabs.addEventListener('keydown', e => {
+                if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+                e.preventDefault();
+                const next = caseShown + (e.key === 'ArrowRight' ? 1 : -1);
+                showCase(next);
+                setProject(caseShown, true);
+                const b = caseTabs.querySelectorAll('.case-tab')[caseShown];
+                if (b) b.focus();
+            });
+        }
+        renderCaseTabs();
+        {
+            // A link straight to #case-zahir opens that case.
+            const fromHash = PROJECTS.findIndex(p => location.hash === '#case-' + p.key);
+            if (fromHash >= 0) {
+                showCase(fromHash);
+                setProject(fromHash, false);
+                requestAnimationFrame(() => {
+                    const sec = document.getElementById('case-' + PROJECTS[fromHash].key);
+                    if (sec) sec.scrollIntoView({ block: 'start' });
+                });
+            } else {
+                showCase(activeIndex);
+            }
+        }
 
         // Put the case-study sections in the same order as the index, and number them
         // from that order so the two can never disagree.
@@ -4207,6 +4545,165 @@
         }
 
 
+        /* ---------- Liquid buttons (see the CSS of the same name) ---------- */
+        (function liquidButtons() {
+            const SEL = '.case-link, .primary-btn, .mail-btn, .contact-btn, .send-btn, .case-tab, .resume-pill, .ix-btn';
+            const DROP = 22;                       // resting radius of the hover drop
+            const COPY = ['display', 'flexDirection', 'alignItems', 'justifyContent', 'gap',
+                'rowGap', 'columnGap', 'gridTemplateColumns', 'gridTemplateRows',
+                'paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft',
+                'fontFamily', 'fontSize', 'fontWeight', 'letterSpacing', 'lineHeight',
+                'textAlign', 'whiteSpace', 'textTransform'];
+            function skip(el) {
+                return el.disabled || el.getAttribute('aria-selected') === 'true' || el.classList.contains('is-on');
+            }
+            // The layer is a copy of the label laid out exactly like the button.
+            function layer(el) {
+                let ly = el._liquidLayer;
+                const sig = [...el.childNodes].filter(n => n !== ly)
+                    .map(n => n.outerHTML || n.textContent).join('');
+                if (!ly || !ly.isConnected || ly._for !== sig) {
+                    if (ly) ly.remove();
+                    el.classList.add('liquid');
+                    ly = document.createElement('span');
+                    ly.className = 'liquid-layer';
+                    ly.setAttribute('aria-hidden', 'true');
+                    [...el.childNodes].forEach(n => ly.appendChild(n.cloneNode(true)));
+                    ly.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+                    el.appendChild(ly);
+                    ly._for = sig;
+                    el._liquidLayer = ly;
+                }
+                const cs = getComputedStyle(el);
+                COPY.forEach(k => { ly.style[k] = cs[k]; });
+                return ly;
+            }
+            function point(el, e) {
+                const r = el.getBoundingClientRect();
+                const bl = parseFloat(getComputedStyle(el).borderLeftWidth) || 0;
+                const bt = parseFloat(getComputedStyle(el).borderTopWidth) || 0;
+                const x = e.clientX - r.left - bl, y = e.clientY - r.top - bt;
+                return { x, y, far: Math.hypot(Math.max(x, r.width - x), Math.max(y, r.height - y)) + 4 };
+            }
+            function set(ly, x, y, rx, ry) {
+                if (x != null) { ly.style.setProperty('--lx', x + 'px'); ly.style.setProperty('--ly', y + 'px'); }
+                if (rx != null) { ly.style.setProperty('--lrx', rx + 'px'); ly.style.setProperty('--lry', ry + 'px'); }
+            }
+            function snap(el, fn) {
+                el.classList.add('liquid-snap');
+                fn();
+                void el.offsetWidth;
+                el.classList.remove('liquid-snap');
+            }
+
+            document.addEventListener('pointerover', e => {
+                if (e.pointerType !== 'mouse') return;
+                const el = e.target.closest && e.target.closest(SEL);
+                if (!el || el.contains(e.relatedTarget) || skip(el)) return;
+                const ly = layer(el);
+                const p = point(el, e);
+                el._hover = true;
+                if (el.classList.contains('is-full')) return;
+                el.classList.remove('is-draining');
+                snap(el, () => set(ly, p.x, p.y, 0, 0));
+                set(ly, null, null, DROP, DROP);
+                el._last = { x: e.clientX, y: e.clientY, t: performance.now() };
+            });
+            document.addEventListener('pointermove', e => {
+                const el = e.target.closest && e.target.closest('.liquid');
+                if (!el || !el._hover || el.classList.contains('is-full') || !el._liquidLayer) return;
+                const p = point(el, e);
+                // Stretch along the direction of travel, as a heavy drop would.
+                const now = performance.now(), l = el._last || { x: e.clientX, y: e.clientY, t: now };
+                const dt = Math.max(16, now - l.t);
+                const vx = (e.clientX - l.x) / dt, vy = (e.clientY - l.y) / dt;
+                el._last = { x: e.clientX, y: e.clientY, t: now };
+                const k = Math.min(0.6, Math.hypot(vx, vy) * 0.5);
+                const along = Math.abs(vx) >= Math.abs(vy);
+                set(el._liquidLayer, p.x, p.y,
+                    DROP * (along ? 1 + k : 1 - k * 0.4),
+                    DROP * (along ? 1 - k * 0.4 : 1 + k));
+                clearTimeout(el._settle);
+                el._settle = setTimeout(() => {
+                    if (el._hover && !el.classList.contains('is-full')) set(el._liquidLayer, null, null, DROP, DROP);
+                }, 120);
+            }, { passive: true });
+            document.addEventListener('pointerout', e => {
+                const el = e.target.closest && e.target.closest('.liquid');
+                if (!el || el.contains(e.relatedTarget)) return;
+                el._hover = false;
+                if (el.classList.contains('is-full') || !el._liquidLayer) return;
+                set(el._liquidLayer, null, null, 0, 0);
+            });
+
+            document.addEventListener('pointerdown', e => {
+                const el = e.target.closest && e.target.closest(SEL);
+                if (!el || skip(el)) return;
+                const ly = layer(el);
+                const p = point(el, e);
+                clearTimeout(el._liquidT);
+                el.classList.remove('is-draining');
+                if (!el._hover || e.pointerType !== 'mouse') snap(el, () => set(ly, p.x, p.y, 0, 0));
+                el.classList.add('is-full');
+                set(ly, p.x, p.y, p.far, p.far);
+                const t0 = performance.now();
+                // However short the click, the fill reaches the edges and holds a beat.
+                const release = () => {
+                    const left = Math.max(0, 900 - (performance.now() - t0));
+                    el._liquidT = setTimeout(() => {
+                        el.classList.remove('is-full');
+                        el.classList.add('is-draining');
+                        set(ly, null, null, el._hover ? DROP : 0, el._hover ? DROP : 0);
+                        setTimeout(() => el.classList.remove('is-draining'), 800);
+                    }, left + 500);
+                };
+                el.addEventListener('pointerup', release, { once: true });
+                el.addEventListener('pointercancel', release, { once: true });
+            });
+        })();
+
+        /* ---------- iPhone status bar above each recorded phone video ---------- */
+        document.querySelectorAll('.duo-phone--video .duo-phone-screen').forEach(screen => {
+            const video = screen.querySelector('video');
+            if (!video) return;
+            const bar = document.createElement('canvas');
+            bar.className = 'duo-bar';
+            bar.width = 64; bar.height = 1;
+            bar.setAttribute('aria-hidden', 'true');
+            const status = document.createElement('div');
+            status.className = 'duo-status';
+            status.setAttribute('aria-hidden', 'true');
+            status.innerHTML = '<span>9:41</span><span class="icons">'
+                + '<svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg>'
+                + '<svg viewBox="0 0 16 12"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 0 0 8 .4 10.4 10.4 0 0 0 .8 3.3L2 4.6a8.6 8.6 0 0 1 6-2.4zm0 3.5c1.3 0 2.6.5 3.5 1.4l1.2-1.3A6.8 6.8 0 0 0 8 3.9a6.8 6.8 0 0 0-4.7 1.9l1.2 1.3c.9-.9 2.2-1.4 3.5-1.4zM8 9a1.6 1.6 0 0 0-1.2.5L8 11l1.2-1.5A1.6 1.6 0 0 0 8 9z" fill="currentColor"/></svg>'
+                + '<svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="8" rx="2" fill="currentColor"/><path d="M25 4v4c.8-.3 1.3-1.1 1.3-2S25.8 4.3 25 4z" fill="currentColor" opacity=".45"/></svg>'
+                + '</span>';
+            screen.prepend(bar);
+            screen.appendChild(status);
+            const ctx = bar.getContext('2d', { willReadFrequently: true });
+            let last = '';
+            function paint() {
+                if (video.readyState < 2 || !video.videoWidth) return;
+                // The video's first rows, stretched: the band continues the app's top edge.
+                ctx.drawImage(video, 0, 0, video.videoWidth, 2, 0, 0, bar.width, 1);
+                const d = ctx.getImageData(0, 0, bar.width, 1).data;
+                let lum = 0;
+                for (let i = 0; i < d.length; i += 4) lum += 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
+                const key = lum / (d.length / 4) < 140 ? 'l' : 'd';
+                if (key !== last) { status.classList.toggle('is-light', key === 'l'); last = key; }
+            }
+            function loop() {
+                paint();
+                if (video.paused) return;
+                if ('requestVideoFrameCallback' in video) video.requestVideoFrameCallback(loop);
+                else requestAnimationFrame(loop);
+            }
+            video.addEventListener('loadeddata', paint);
+            video.addEventListener('seeked', paint);
+            video.addEventListener('play', loop);
+            if (video.readyState >= 2) paint();
+        });
+
         /* ---------- Ambient particles ---------- */
         const particlesContainer = document.getElementById('particles-container');
         function createParticle() {
@@ -4276,9 +4773,9 @@
         function sectionInView() {
             const line = window.scrollY + window.innerHeight * 0.35;
             const contact = document.getElementById('contact');
-            const cases = [...document.querySelectorAll('.case')];
+            const tabs = document.getElementById('case-tabs');
             if (contact && line >= contact.offsetTop) return 2;
-            if (cases.length && line >= cases[0].offsetTop) return 1;
+            if (tabs && line >= tabs.offsetTop) return 1;
             return 0;
         }
 
