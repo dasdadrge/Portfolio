@@ -2581,10 +2581,7 @@
             border-radius: 10px;
             padding-right: 0.6rem;
         }
-        .ix-btn.liquid {
-            --fill: color-mix(in srgb, var(--row-accent, var(--ink)) 18%, var(--paper));
-            --fill-ink: var(--ink);
-        }
+        .ix-btn.liquid { --fill: var(--row-accent, var(--ink)); --fill-ink: var(--row-ink, var(--paper)); }
         .ix-btn.is-on { background: color-mix(in srgb, var(--accent-paper) 7%, transparent); }
         .ix-mark {
             display: grid;
@@ -2655,16 +2652,16 @@
         }
 
         /* ---------- Liquid buttons ----------
-           Hover: a drop of dense liquid gathers where the pointer enters and follows it
-           with a lag, its edge wobbling through an SVG displacement filter.
-           Press: the button floods with the colour of its active state from the point
-           pressed, the text turns to the ink for that colour, and it drains once let go. */
+           Each button carries a copy of its own label on a layer painted in the colour of
+           its active state (--fill, with --fill-ink for the text). The layer is clipped
+           to a blob: on hover a drop of it follows the pointer, lagging and stretching
+           like something dense; on press the drop floods the whole button, holds, and
+           drains. Hover and press are the same liquid, so what the drop shows is what
+           the click will give. */
         @property --lx { syntax: '<length>'; inherits: true; initial-value: 0px; }
         @property --ly { syntax: '<length>'; inherits: true; initial-value: 0px; }
-        @property --lr { syntax: '<length>'; inherits: true; initial-value: 0px; }
-        @property --fx { syntax: '<length>'; inherits: true; initial-value: 0px; }
-        @property --fy { syntax: '<length>'; inherits: true; initial-value: 0px; }
-        @property --fr { syntax: '<length>'; inherits: true; initial-value: 0px; }
+        @property --lrx { syntax: '<length>'; inherits: true; initial-value: 0px; }
+        @property --lry { syntax: '<length>'; inherits: true; initial-value: 0px; }
         .liquid {
             position: relative;
             isolation: isolate;
@@ -2673,55 +2670,47 @@
             --fill: var(--alabaster);
             --fill-ink: var(--onyx);
         }
-        .liquid::before,
-        .liquid::after {
-            content: '';
+        .liquid-layer {
             position: absolute;
-            inset: -40%;
-            z-index: -1;
+            inset: 0;
+            z-index: 2;
             pointer-events: none;
-            filter: url(#liquid-wobble);
+            border-radius: inherit;
+            background: var(--fill);
+            color: var(--fill-ink);
+            clip-path: ellipse(var(--lrx) var(--lry) at var(--lx) var(--ly));
+            transition: --lx 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+                        --ly 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+                        --lrx 0.6s cubic-bezier(0.3, 1.25, 0.5, 1),
+                        --lry 0.6s cubic-bezier(0.3, 1.25, 0.5, 1);
         }
-        .liquid::before {
-            background:
-                radial-gradient(circle var(--lr) at var(--lx) var(--ly),
-                    color-mix(in srgb, currentColor 20%, transparent) 0 82%,
-                    color-mix(in srgb, currentColor 34%, transparent) 92%,
-                    transparent 97%),
-                radial-gradient(circle calc(var(--lr) * 0.35) at calc(var(--lx) - var(--lr) * 0.25) calc(var(--ly) - var(--lr) * 0.3),
-                    color-mix(in srgb, white 30%, transparent), transparent);
-            transition: --lx 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-                        --ly 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-                        --lr 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        .liquid-layer * { color: inherit !important; border-color: currentColor !important; }
+        .liquid.is-full .liquid-layer {
+            transition: --lx 0.9s cubic-bezier(0.25, 0.8, 0.3, 1),
+                        --ly 0.9s cubic-bezier(0.25, 0.8, 0.3, 1),
+                        --lrx 0.9s cubic-bezier(0.25, 0.8, 0.3, 1),
+                        --lry 0.9s cubic-bezier(0.25, 0.8, 0.3, 1);
         }
-        .liquid.is-wet { --lr: 58px; }
-        .liquid::after {
-            background: radial-gradient(circle var(--fr) at var(--fx) var(--fy),
-                var(--fill) 0 96%, transparent 100%);
-            transition: --fr 0.8s cubic-bezier(0.5, 0, 0.75, 0);
+        .liquid.is-draining .liquid-layer {
+            transition: --lrx 0.8s cubic-bezier(0.55, 0, 0.7, 0.2),
+                        --lry 0.8s cubic-bezier(0.55, 0, 0.7, 0.2),
+                        --lx 0.8s ease, --ly 0.8s ease;
         }
-        .liquid.is-full::after { transition-duration: 0.4s; transition-timing-function: cubic-bezier(0.25, 0.8, 0.35, 1); }
-        .liquid.liquid-snap::before, .liquid.liquid-snap::after { transition: none; }
-        /* doubled class: beats the buttons' own :hover colours wherever they sit */
-        .liquid.is-full.is-full { color: var(--fill-ink); }
+        .liquid.liquid-snap .liquid-layer { transition: none; }
         /* the liquid is the hover now, so the old instant background swaps stand down */
-        .resume-pill.liquid:hover { background: rgba(229, 228, 226, 0.06); }
-        html[data-surface="paper"] .resume-pill.liquid:hover { background: rgba(22, 21, 15, 0.035); }
+        .resume-pill.liquid:hover { background: rgba(229, 228, 226, 0.06); color: var(--muted-color); }
+        html[data-surface="paper"] .resume-pill.liquid:hover { background: rgba(22, 21, 15, 0.035); color: var(--ink-2, var(--ink)); }
         .mail-btn.liquid:hover { background: rgba(229, 228, 226, 0.04); }
-        .case-tab.liquid:hover { border-color: var(--alabaster); }
         .case-link.liquid { --fill: var(--case-accent-text, var(--case-accent, var(--alabaster))); }
         .contact-btn.liquid, .send-btn.liquid { --fill: var(--alabaster); --fill-ink: var(--onyx); }
-        .primary-btn.liquid.is-full .plus-icon { background: var(--onyx); color: var(--alabaster); }
+        .liquid-layer .plus-icon { background: var(--fill-ink) !important; color: var(--fill) !important; }
         /* On paper (hero and its header) the active colour is ink, not light. */
         html[data-surface="paper"] .resume-pill.liquid,
         html[data-surface="paper"] .contact-btn.liquid,
         .hero .primary-btn.liquid { --fill: var(--ink); --fill-ink: var(--paper); }
-        .hero .primary-btn.liquid.is-full .plus-icon { background: rgba(255, 255, 255, 0.16); color: inherit; }
-        .case-tab[aria-selected="true"].liquid::before { display: none; }
         .liquid:active { scale: 0.97; transition: scale 0.12s ease; }
         @media (prefers-reduced-motion: reduce) {
-            .liquid::before { display: none; }
-            .liquid::after { transition: none; filter: none; }
+            .liquid-layer { transition: none !important; }
         }
 
         /* ---------- Paper to screen ---------- */
@@ -2931,14 +2920,6 @@
         </div>
     </div>
 
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-        <filter id="liquid-wobble" x="-20%" y="-20%" width="140%" height="140%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.018 0.026" numOctaves="2" seed="3" result="n">
-                <animate attributeName="baseFrequency" dur="7s" values="0.018 0.026;0.026 0.018;0.018 0.026" repeatCount="indefinite"/>
-            </feTurbulence>
-            <feDisplacementMap in="SourceGraphic" in2="n" scale="18" xChannelSelector="R" yChannelSelector="G"/>
-        </filter>
-    </svg>
     <header class="header">
         <div class="logo">David Lopez</div>
         <div class="header-center">
@@ -4112,6 +4093,14 @@
                 btn.setAttribute('aria-selected', String(i === activeIndex));
                 btn.dataset.i = i;
                 btn.style.setProperty('--row-accent', p.accent);
+                {
+                    const c = p.accent.replace('#', '');
+                    const [r, g, b] = [0, 2, 4].map(k => parseInt(c.substr(k, 2), 16) / 255)
+                        .map(v => v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
+                    const L = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+                    // whichever of white and near-black reads better on the project colour
+                    btn.style.setProperty('--row-ink', (1.05 / (L + 0.05)) > ((L + 0.05) / 0.06) ? '#FFFFFF' : '#16150F');
+                }
                 btn.style.setProperty('--row', i);
                 // Selected state is carried by weight and by the marker, not by colour
                 // alone, so it survives a colour-blind reading and a greyscale print.
@@ -4559,16 +4548,46 @@
         /* ---------- Liquid buttons (see the CSS of the same name) ---------- */
         (function liquidButtons() {
             const SEL = '.case-link, .primary-btn, .mail-btn, .contact-btn, .send-btn, .case-tab, .resume-pill, .ix-btn';
-            const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            // ::before and ::after are inset by -40%, so points shift into their box.
-            function local(el, e) {
+            const DROP = 22;                       // resting radius of the hover drop
+            const COPY = ['display', 'flexDirection', 'alignItems', 'justifyContent', 'gap',
+                'rowGap', 'columnGap', 'gridTemplateColumns', 'gridTemplateRows',
+                'paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft',
+                'fontFamily', 'fontSize', 'fontWeight', 'letterSpacing', 'lineHeight',
+                'textAlign', 'whiteSpace', 'textTransform'];
+            function skip(el) {
+                return el.disabled || el.getAttribute('aria-selected') === 'true' || el.classList.contains('is-on');
+            }
+            // The layer is a copy of the label laid out exactly like the button.
+            function layer(el) {
+                let ly = el._liquidLayer;
+                const sig = [...el.childNodes].filter(n => n !== ly)
+                    .map(n => n.outerHTML || n.textContent).join('');
+                if (!ly || !ly.isConnected || ly._for !== sig) {
+                    if (ly) ly.remove();
+                    el.classList.add('liquid');
+                    ly = document.createElement('span');
+                    ly.className = 'liquid-layer';
+                    ly.setAttribute('aria-hidden', 'true');
+                    [...el.childNodes].forEach(n => ly.appendChild(n.cloneNode(true)));
+                    ly.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+                    el.appendChild(ly);
+                    ly._for = sig;
+                    el._liquidLayer = ly;
+                }
+                const cs = getComputedStyle(el);
+                COPY.forEach(k => { ly.style[k] = cs[k]; });
+                return ly;
+            }
+            function point(el, e) {
                 const r = el.getBoundingClientRect();
-                const px = e.clientX - r.left, py = e.clientY - r.top;
-                return {
-                    x: px + r.width * 0.4,
-                    y: py + r.height * 0.4,
-                    far: Math.hypot(Math.max(px, r.width - px), Math.max(py, r.height - py)) + 24
-                };
+                const bl = parseFloat(getComputedStyle(el).borderLeftWidth) || 0;
+                const bt = parseFloat(getComputedStyle(el).borderTopWidth) || 0;
+                const x = e.clientX - r.left - bl, y = e.clientY - r.top - bt;
+                return { x, y, far: Math.hypot(Math.max(x, r.width - x), Math.max(y, r.height - y)) + 4 };
+            }
+            function set(ly, x, y, rx, ry) {
+                if (x != null) { ly.style.setProperty('--lx', x + 'px'); ly.style.setProperty('--ly', y + 'px'); }
+                if (rx != null) { ly.style.setProperty('--lrx', rx + 'px'); ly.style.setProperty('--lry', ry + 'px'); }
             }
             function snap(el, fn) {
                 el.classList.add('liquid-snap');
@@ -4576,55 +4595,67 @@
                 void el.offsetWidth;
                 el.classList.remove('liquid-snap');
             }
-            function dropTo(el, e) {
-                const p = local(el, e);
-                el.style.setProperty('--lx', p.x + 'px');
-                el.style.setProperty('--ly', p.y + 'px');
-            }
+
             document.addEventListener('pointerover', e => {
-                if (e.pointerType !== 'mouse' || reduce) return;
+                if (e.pointerType !== 'mouse') return;
                 const el = e.target.closest && e.target.closest(SEL);
-                if (!el || el.contains(e.relatedTarget)) return;
-                el.classList.add('liquid');
-                // The drop starts where the pointer came in, with no travel, then swells.
-                snap(el, () => dropTo(el, e));
-                el.classList.add('is-wet');
+                if (!el || el.contains(e.relatedTarget) || skip(el)) return;
+                const ly = layer(el);
+                const p = point(el, e);
+                el._hover = true;
+                if (el.classList.contains('is-full')) return;
+                el.classList.remove('is-draining');
+                snap(el, () => set(ly, p.x, p.y, 0, 0));
+                set(ly, null, null, DROP, DROP);
+                el._last = { x: e.clientX, y: e.clientY, t: performance.now() };
             });
             document.addEventListener('pointermove', e => {
-                const el = e.target.closest && e.target.closest('.liquid.is-wet');
-                if (el) dropTo(el, e);
+                const el = e.target.closest && e.target.closest('.liquid');
+                if (!el || !el._hover || el.classList.contains('is-full') || !el._liquidLayer) return;
+                const p = point(el, e);
+                // Stretch along the direction of travel, as a heavy drop would.
+                const now = performance.now(), l = el._last || { x: e.clientX, y: e.clientY, t: now };
+                const dt = Math.max(16, now - l.t);
+                const vx = (e.clientX - l.x) / dt, vy = (e.clientY - l.y) / dt;
+                el._last = { x: e.clientX, y: e.clientY, t: now };
+                const k = Math.min(0.6, Math.hypot(vx, vy) * 0.5);
+                const along = Math.abs(vx) >= Math.abs(vy);
+                set(el._liquidLayer, p.x, p.y,
+                    DROP * (along ? 1 + k : 1 - k * 0.4),
+                    DROP * (along ? 1 - k * 0.4 : 1 + k));
+                clearTimeout(el._settle);
+                el._settle = setTimeout(() => {
+                    if (el._hover && !el.classList.contains('is-full')) set(el._liquidLayer, null, null, DROP, DROP);
+                }, 120);
             }, { passive: true });
             document.addEventListener('pointerout', e => {
                 const el = e.target.closest && e.target.closest('.liquid');
                 if (!el || el.contains(e.relatedTarget)) return;
-                el.classList.remove('is-wet');
-                drain(el);
+                el._hover = false;
+                if (el.classList.contains('is-full') || !el._liquidLayer) return;
+                set(el._liquidLayer, null, null, 0, 0);
             });
 
-            function drain(el) {
-                clearTimeout(el._liquidT);
-                el.style.setProperty('--fr', '0px');
-                el.classList.remove('is-full');
-            }
             document.addEventListener('pointerdown', e => {
                 const el = e.target.closest && e.target.closest(SEL);
-                if (!el || el.disabled) return;
-                el.classList.add('liquid');
-                const p = local(el, e);
+                if (!el || skip(el)) return;
+                const ly = layer(el);
+                const p = point(el, e);
                 clearTimeout(el._liquidT);
-                snap(el, () => {
-                    el.style.setProperty('--fx', p.x + 'px');
-                    el.style.setProperty('--fy', p.y + 'px');
-                    el.style.setProperty('--fr', '0px');
-                });
-                el.style.setProperty('--fr', p.far + 'px');
+                el.classList.remove('is-draining');
+                if (!el._hover || e.pointerType !== 'mouse') snap(el, () => set(ly, p.x, p.y, 0, 0));
                 el.classList.add('is-full');
+                set(ly, p.x, p.y, p.far, p.far);
                 const t0 = performance.now();
-                // However short the click, the fill always reaches the edges and holds a
-                // beat before draining, so a quick tap still reads as "pressed".
+                // However short the click, the fill reaches the edges and holds a beat.
                 const release = () => {
-                    const left = Math.max(0, 400 - (performance.now() - t0));
-                    el._liquidT = setTimeout(() => drain(el), left + 650);
+                    const left = Math.max(0, 900 - (performance.now() - t0));
+                    el._liquidT = setTimeout(() => {
+                        el.classList.remove('is-full');
+                        el.classList.add('is-draining');
+                        set(ly, null, null, el._hover ? DROP : 0, el._hover ? DROP : 0);
+                        setTimeout(() => el.classList.remove('is-draining'), 800);
+                    }, left + 500);
                 };
                 el.addEventListener('pointerup', release, { once: true });
                 el.addEventListener('pointercancel', release, { once: true });
