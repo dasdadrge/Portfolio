@@ -2686,15 +2686,15 @@
         }
         .liquid-layer * { color: inherit !important; border-color: currentColor !important; }
         .liquid.is-full .liquid-layer {
-            transition: --lx 0.9s cubic-bezier(0.25, 0.8, 0.3, 1),
-                        --ly 0.9s cubic-bezier(0.25, 0.8, 0.3, 1),
-                        --lrx 0.9s cubic-bezier(0.25, 0.8, 0.3, 1),
-                        --lry 0.9s cubic-bezier(0.25, 0.8, 0.3, 1);
+            transition: --lx 0.6s cubic-bezier(0.25, 0.8, 0.3, 1),
+                        --ly 0.6s cubic-bezier(0.25, 0.8, 0.3, 1),
+                        --lrx 0.6s cubic-bezier(0.25, 0.8, 0.3, 1),
+                        --lry 0.6s cubic-bezier(0.25, 0.8, 0.3, 1);
         }
         .liquid.is-draining .liquid-layer {
-            transition: --lrx 0.8s cubic-bezier(0.55, 0, 0.7, 0.2),
-                        --lry 0.8s cubic-bezier(0.55, 0, 0.7, 0.2),
-                        --lx 0.8s ease, --ly 0.8s ease;
+            transition: --lrx 0.55s cubic-bezier(0.55, 0, 0.7, 0.2),
+                        --lry 0.55s cubic-bezier(0.55, 0, 0.7, 0.2),
+                        --lx 0.55s ease, --ly 0.55s ease;
         }
         /* Leaving: the drop shrinks with no overshoot. The bouncy curve above took the
            radius below zero, which makes the clip-path invalid, so for a moment the whole
@@ -4675,13 +4675,14 @@
                 const t0 = performance.now();
                 // However short the click, the fill reaches the edges and holds a beat.
                 const release = () => {
-                    const left = Math.max(0, 900 - (performance.now() - t0));
+                    // fill 0.6 s + hold 0.35 s + drain 0.55 s = 1.5 s for a quick click
+                    const left = Math.max(0, 600 - (performance.now() - t0));
                     el._liquidT = setTimeout(() => {
                         el.classList.remove('is-full');
                         el.classList.add('is-draining');
                         set(ly, null, null, el._hover ? DROP : 0, el._hover ? DROP : 0);
-                        setTimeout(() => el.classList.remove('is-draining'), 800);
-                    }, left + 500);
+                        setTimeout(() => el.classList.remove('is-draining'), 550);
+                    }, left + 350);
                 };
                 el.addEventListener('pointerup', release, { once: true });
                 el.addEventListener('pointercancel', release, { once: true });
