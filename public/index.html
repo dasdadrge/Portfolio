@@ -2788,14 +2788,30 @@
            The base mobile rules paint a dark scrim and dark glass, because there the
            device screenshot scrolls up behind the bar. Over paper both read as a black
            slab laid across the top of the page. */
+        /* On a wide screen the bar had no ground at all: the wordmark printed over the
+           project list and the stats, and the glass pills went unreadable over the white
+           app videos. Same fading scrim as on the phone, at every width. */
+        .header::before {
+            content: '';
+            position: absolute;
+            inset: 0 0 -1.75rem 0;
+            z-index: -1;
+            pointer-events: none;
+            background: linear-gradient(180deg, rgba(10, 10, 10, 0.88) 0%, rgba(10, 10, 10, 0.55) 58%, transparent 100%);
+        }
+        html[data-surface="paper"] .header::before {
+            background: linear-gradient(180deg,
+                rgba(237, 234, 227, 0.95) 0%,
+                rgba(237, 234, 227, 0.72) 58%,
+                transparent 100%);
+        }
         @media (max-width: 860px) {
-            html[data-surface="paper"] .header::before {
-                background: linear-gradient(180deg,
-                    rgba(237, 234, 227, 0.95) 0%,
-                    rgba(237, 234, 227, 0.72) 58%,
-                    transparent 100%);
-            }
             html[data-surface="paper"] .glass { background: rgba(22, 21, 15, 0.07); }
+
+            /* The docked bottom nav sits over the dark cases with nothing behind its
+               grey labels, so it gets its own ground. */
+            .nav.glass { background: rgba(14, 14, 16, 0.78); }
+            html[data-surface="paper"] .nav.glass { background: rgba(237, 234, 227, 0.86); }
         }
 
         /* ---------- Touch targets ----------
@@ -3450,7 +3466,7 @@
 
         <div class="case-stats">
             <div class="case-stat"><b>48</b><span><span data-lang="en">Commits in 4 weeks</span><span data-lang="es">Commits en 4 semanas</span></span></div>
-            <div class="case-stat"><b>35</b><span><span data-lang="en">Test phrases for the voice parser</span><span data-lang="es">Frases de prueba del parser de voz</span></span></div>
+            <div class="case-stat"><b>42</b><span><span data-lang="en">Test phrases for the voice parser</span><span data-lang="es">Frases de prueba del parser de voz</span></span></div>
             <div class="case-stat"><b>1</b><span><span data-lang="en">Daily user so far: me</span><span data-lang="es">Usuario diario por ahora: yo</span></span></div>
         </div>
 
