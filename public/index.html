@@ -2686,15 +2686,22 @@
         }
         .liquid-layer * { color: inherit !important; border-color: currentColor !important; }
         .liquid.is-full .liquid-layer {
-            transition: --lx 0.9s cubic-bezier(0.25, 0.8, 0.3, 1),
-                        --ly 0.9s cubic-bezier(0.25, 0.8, 0.3, 1),
-                        --lrx 0.9s cubic-bezier(0.25, 0.8, 0.3, 1),
-                        --lry 0.9s cubic-bezier(0.25, 0.8, 0.3, 1);
+            transition: --lx 0.6s cubic-bezier(0.25, 0.8, 0.3, 1),
+                        --ly 0.6s cubic-bezier(0.25, 0.8, 0.3, 1),
+                        --lrx 0.6s cubic-bezier(0.25, 0.8, 0.3, 1),
+                        --lry 0.6s cubic-bezier(0.25, 0.8, 0.3, 1);
         }
         .liquid.is-draining .liquid-layer {
-            transition: --lrx 0.8s cubic-bezier(0.55, 0, 0.7, 0.2),
-                        --lry 0.8s cubic-bezier(0.55, 0, 0.7, 0.2),
-                        --lx 0.8s ease, --ly 0.8s ease;
+            transition: --lrx 0.55s cubic-bezier(0.55, 0, 0.7, 0.2),
+                        --lry 0.55s cubic-bezier(0.55, 0, 0.7, 0.2),
+                        --lx 0.55s ease, --ly 0.55s ease;
+        }
+        /* Leaving: the drop shrinks with no overshoot. The bouncy curve above took the
+           radius below zero, which makes the clip-path invalid, so for a moment the whole
+           button showed its fill (white on the case tabs, the project colour on the list). */
+        .liquid.is-leaving .liquid-layer {
+            transition: --lx 0.16s ease-out, --ly 0.16s ease-out,
+                        --lrx 0.22s ease-out, --lry 0.22s ease-out;
         }
         .liquid.liquid-snap .liquid-layer { transition: none; }
         /* the liquid is the hover now, so the old instant background swaps stand down */
@@ -2788,14 +2795,30 @@
            The base mobile rules paint a dark scrim and dark glass, because there the
            device screenshot scrolls up behind the bar. Over paper both read as a black
            slab laid across the top of the page. */
+        /* On a wide screen the bar had no ground at all: the wordmark printed over the
+           project list and the stats, and the glass pills went unreadable over the white
+           app videos. Same fading scrim as on the phone, at every width. */
+        .header::before {
+            content: '';
+            position: absolute;
+            inset: 0 0 -1.75rem 0;
+            z-index: -1;
+            pointer-events: none;
+            background: linear-gradient(180deg, rgba(10, 10, 10, 0.88) 0%, rgba(10, 10, 10, 0.55) 58%, transparent 100%);
+        }
+        html[data-surface="paper"] .header::before {
+            background: linear-gradient(180deg,
+                rgba(237, 234, 227, 0.95) 0%,
+                rgba(237, 234, 227, 0.72) 58%,
+                transparent 100%);
+        }
         @media (max-width: 860px) {
-            html[data-surface="paper"] .header::before {
-                background: linear-gradient(180deg,
-                    rgba(237, 234, 227, 0.95) 0%,
-                    rgba(237, 234, 227, 0.72) 58%,
-                    transparent 100%);
-            }
             html[data-surface="paper"] .glass { background: rgba(22, 21, 15, 0.07); }
+
+            /* The docked bottom nav sits over the dark cases with nothing behind its
+               grey labels, so it gets its own ground. */
+            .nav.glass { background: rgba(14, 14, 16, 0.78); }
+            html[data-surface="paper"] .nav.glass { background: rgba(237, 234, 227, 0.86); }
         }
 
         /* ---------- Touch targets ----------
@@ -3450,7 +3473,7 @@
 
         <div class="case-stats">
             <div class="case-stat"><b>48</b><span><span data-lang="en">Commits in 4 weeks</span><span data-lang="es">Commits en 4 semanas</span></span></div>
-            <div class="case-stat"><b>35</b><span><span data-lang="en">Test phrases for the voice parser</span><span data-lang="es">Frases de prueba del parser de voz</span></span></div>
+            <div class="case-stat"><b>42</b><span><span data-lang="en">Test phrases for the voice parser</span><span data-lang="es">Frases de prueba del parser de voz</span></span></div>
             <div class="case-stat"><b>1</b><span><span data-lang="en">Daily user so far: me</span><span data-lang="es">Usuario diario por ahora: yo</span></span></div>
         </div>
 
@@ -4603,6 +4626,7 @@
                 const ly = layer(el);
                 const p = point(el, e);
                 el._hover = true;
+                el.classList.remove('is-leaving');
                 if (el.classList.contains('is-full')) return;
                 el.classList.remove('is-draining');
                 snap(el, () => set(ly, p.x, p.y, 0, 0));
@@ -4632,7 +4656,9 @@
                 const el = e.target.closest && e.target.closest('.liquid');
                 if (!el || el.contains(e.relatedTarget)) return;
                 el._hover = false;
+                clearTimeout(el._settle);
                 if (el.classList.contains('is-full') || !el._liquidLayer) return;
+                el.classList.add('is-leaving');
                 set(el._liquidLayer, null, null, 0, 0);
             });
 
@@ -4642,20 +4668,21 @@
                 const ly = layer(el);
                 const p = point(el, e);
                 clearTimeout(el._liquidT);
-                el.classList.remove('is-draining');
+                el.classList.remove('is-draining', 'is-leaving');
                 if (!el._hover || e.pointerType !== 'mouse') snap(el, () => set(ly, p.x, p.y, 0, 0));
                 el.classList.add('is-full');
                 set(ly, p.x, p.y, p.far, p.far);
                 const t0 = performance.now();
                 // However short the click, the fill reaches the edges and holds a beat.
                 const release = () => {
-                    const left = Math.max(0, 900 - (performance.now() - t0));
+                    // fill 0.6 s + hold 0.35 s + drain 0.55 s = 1.5 s for a quick click
+                    const left = Math.max(0, 600 - (performance.now() - t0));
                     el._liquidT = setTimeout(() => {
                         el.classList.remove('is-full');
                         el.classList.add('is-draining');
                         set(ly, null, null, el._hover ? DROP : 0, el._hover ? DROP : 0);
-                        setTimeout(() => el.classList.remove('is-draining'), 800);
-                    }, left + 500);
+                        setTimeout(() => el.classList.remove('is-draining'), 550);
+                    }, left + 350);
                 };
                 el.addEventListener('pointerup', release, { once: true });
                 el.addEventListener('pointercancel', release, { once: true });
