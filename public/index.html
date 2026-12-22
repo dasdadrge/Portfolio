@@ -2696,6 +2696,13 @@
                         --lry 0.8s cubic-bezier(0.55, 0, 0.7, 0.2),
                         --lx 0.8s ease, --ly 0.8s ease;
         }
+        /* Leaving: the drop shrinks with no overshoot. The bouncy curve above took the
+           radius below zero, which makes the clip-path invalid, so for a moment the whole
+           button showed its fill (white on the case tabs, the project colour on the list). */
+        .liquid.is-leaving .liquid-layer {
+            transition: --lx 0.16s ease-out, --ly 0.16s ease-out,
+                        --lrx 0.22s ease-out, --lry 0.22s ease-out;
+        }
         .liquid.liquid-snap .liquid-layer { transition: none; }
         /* the liquid is the hover now, so the old instant background swaps stand down */
         .resume-pill.liquid:hover { background: rgba(229, 228, 226, 0.06); color: var(--muted-color); }
@@ -4619,6 +4626,7 @@
                 const ly = layer(el);
                 const p = point(el, e);
                 el._hover = true;
+                el.classList.remove('is-leaving');
                 if (el.classList.contains('is-full')) return;
                 el.classList.remove('is-draining');
                 snap(el, () => set(ly, p.x, p.y, 0, 0));
@@ -4648,7 +4656,9 @@
                 const el = e.target.closest && e.target.closest('.liquid');
                 if (!el || el.contains(e.relatedTarget)) return;
                 el._hover = false;
+                clearTimeout(el._settle);
                 if (el.classList.contains('is-full') || !el._liquidLayer) return;
+                el.classList.add('is-leaving');
                 set(el._liquidLayer, null, null, 0, 0);
             });
 
@@ -4658,7 +4668,7 @@
                 const ly = layer(el);
                 const p = point(el, e);
                 clearTimeout(el._liquidT);
-                el.classList.remove('is-draining');
+                el.classList.remove('is-draining', 'is-leaving');
                 if (!el._hover || e.pointerType !== 'mouse') snap(el, () => set(ly, p.x, p.y, 0, 0));
                 el.classList.add('is-full');
                 set(ly, p.x, p.y, p.far, p.far);
