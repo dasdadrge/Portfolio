@@ -2399,6 +2399,9 @@
             border-top: 1px solid var(--hair);
             z-index: 0;
         }
+        /* Its height is measured by script. Until then it stays unseen, so the first paint's
+           guess never counts as the hero jumping. */
+        .table-edge:not(.is-set) { visibility: hidden; }
 
         /* Contact shadow. It is what stops the phone reading as floating. */
         .table-cast {
@@ -4226,11 +4229,12 @@
             if (!band || !block || !grid) return;
             const say = document.querySelector('.hero-say');
             if (!say) return;
-            if (window.matchMedia('(max-width: 1100px)').matches) { band.style.height = ''; return; }
+            if (window.matchMedia('(max-width: 1100px)').matches) { band.style.height = ''; band.classList.add('is-set'); return; }
             // offsetTop, never a rect: the block is translated by the arrival animation,
             // and a rect would measure it in mid-flight and leave the edge 9px adrift.
             const top = say.offsetTop + block.offsetTop;
             band.style.height = Math.max(120, grid.offsetHeight - top) + 'px';
+            band.classList.add('is-set');
         }
 
         // Fixed resting transform per artefact. Re-applied after every render so the
