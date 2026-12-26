@@ -22,10 +22,9 @@
     <link rel="preload" as="image" href="images/frags/mada/cart-card.webp" fetchpriority="high">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- Fonts load without blocking the first paint; font-display: swap keeps the text visible meanwhile. -->
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&amp;family=Big+Shoulders+Display:wght@800&amp;family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&amp;family=Fraunces:ital,opsz,SOFT,WONK,wght@0,60..144,0..40,0..1,400..900;1,60..144,0..40,0..1,400..900&amp;family=Figtree:wght@500;700&amp;display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&amp;family=Big+Shoulders+Display:wght@800&amp;family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&amp;family=Fraunces:ital,opsz,SOFT,WONK,wght@0,60..144,0..40,0..1,400..900;1,60..144,0..40,0..1,400..900&amp;family=Figtree:wght@500;700&amp;display=swap" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&amp;family=Big+Shoulders+Display:wght@800&amp;family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&amp;family=Fraunces:ital,opsz,SOFT,WONK,wght@0,60..144,0..40,0..1,400..900;1,60..144,0..40,0..1,400..900&amp;family=Figtree:wght@500;700&amp;display=swap"></noscript>
+    <!-- The fonts stay a normal stylesheet: loaded without blocking, the hero is measured
+         against the fallback and jumps when they swap in (CLS 0.2 to 0.45 in Lighthouse). -->
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&amp;family=Big+Shoulders+Display:wght@800&amp;family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&amp;family=Fraunces:ital,opsz,SOFT,WONK,wght@0,60..144,0..40,0..1,400..900;1,60..144,0..40,0..1,400..900&amp;family=Figtree:wght@500;700&amp;display=swap" rel="stylesheet">
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <style>
         :root {
