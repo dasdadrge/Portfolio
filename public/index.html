@@ -16,11 +16,31 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
+    <!-- What the first screen paints: MADA leads the index, so its screen and the card the
+         lab measures as the largest paint are fetched first. -->
+    <link rel="preload" as="image" href="images/projects/mada-screen.webp" fetchpriority="high">
+    <link rel="preload" as="image" href="images/frags/mada/cart-card.webp" fetchpriority="high">
+    <!-- Fraunces is served from here, cut to Latin and to the weights and softness the page
+         uses, and preloaded: it sets the masthead, and arriving late it moved the hero. -->
+    <link rel="preload" as="font" type="font/woff2" href="fonts/fraunces-roman.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="fonts/fraunces-italic.woff2" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Big+Shoulders+Display:wght@800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Fraunces:ital,opsz,SOFT,WONK,wght@0,9..144,0..100,0..1,100..900;1,9..144,0..100,0..1,100..900&family=Figtree:wght@500;700&display=swap" rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <!-- The fonts stay a normal stylesheet: loaded without blocking, the hero is measured
+         against the fallback and jumps when they swap in (CLS 0.2 to 0.45 in Lighthouse). -->
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&amp;family=Big+Shoulders+Display:wght@800&amp;family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&amp;family=Figtree:wght@500;700&amp;display=swap" rel="stylesheet">
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <style>
+        @font-face {
+            font-family: 'Fraunces';
+            src: url('fonts/fraunces-roman.woff2') format('woff2');
+            font-weight: 400 900; font-style: normal; font-display: swap;
+        }
+        @font-face {
+            font-family: 'Fraunces';
+            src: url('fonts/fraunces-italic.woff2') format('woff2');
+            font-weight: 400 900; font-style: italic; font-display: swap;
+        }
         :root {
             /* Brand palette */
             --alabaster: #E5E4E2;
@@ -2379,6 +2399,9 @@
             border-top: 1px solid var(--hair);
             z-index: 0;
         }
+        /* Its height is measured by script. Until then it stays unseen, so the first paint's
+           guess never counts as the hero jumping. */
+        .table-edge:not(.is-set) { visibility: hidden; }
 
         /* Contact shadow. It is what stops the phone reading as floating. */
         .table-cast {
@@ -2497,7 +2520,7 @@
             text-align: left;
             cursor: pointer;
             color: var(--ink-2);
-            transition: color 0.3s ease, padding-left 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+            transition: color 0.3s ease;
         }
         .hero-index li:last-child .ix-btn { border-bottom: 0; }
 
@@ -2535,18 +2558,16 @@
         /* Hover says "you can click this". Selection says "this is the one you are
            looking at". They must not be confusable, so hover moves half as far, stays in
            the ink colour and leaves the marker hollow. */
-        .ix-btn:hover { padding-left: 0.45rem; color: var(--ink); }
+        .ix-btn:hover { color: var(--ink); }
         .ix-btn:hover .ix-n,
         .ix-btn:hover .ix-name { color: var(--ink); }
         .ix-btn:hover .ix-name { font-weight: 600; }
         .ix-btn:hover .ix-mark { border-color: var(--ink); transform: scale(1.1); }
-        .ix-btn.is-on:hover { padding-left: 0.9rem; }
         .ix-btn.is-on:hover .ix-n,
         .ix-btn.is-on:hover .ix-name { color: var(--accent-paper); }
         .ix-btn.is-on:hover .ix-name { font-weight: 700; }
         .ix-btn.is-on:hover .ix-mark { border-color: var(--accent-paper); transform: scale(1.25); }
 
-        .ix-btn.is-on { padding-left: 0.9rem; }
         .ix-btn.is-on .ix-n,
         .ix-btn.is-on .ix-name { color: var(--accent-paper); }
         .ix-btn.is-on .ix-name { font-weight: 700; }
@@ -2679,10 +2700,10 @@
             background: var(--fill);
             color: var(--fill-ink);
             clip-path: ellipse(var(--lrx) var(--lry) at var(--lx) var(--ly));
-            transition: --lx 0.16s cubic-bezier(0.22, 1, 0.36, 1),
-                        --ly 0.16s cubic-bezier(0.22, 1, 0.36, 1),
-                        --lrx 0.6s cubic-bezier(0.3, 1.25, 0.5, 1),
-                        --lry 0.6s cubic-bezier(0.3, 1.25, 0.5, 1);
+            transition: --lx 0.12s cubic-bezier(0.22, 1, 0.36, 1),
+                        --ly 0.12s cubic-bezier(0.22, 1, 0.36, 1),
+                        --lrx 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        --lry 0.35s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .liquid-layer * { color: inherit !important; border-color: currentColor !important; }
         .liquid.is-full .liquid-layer {
@@ -2691,10 +2712,8 @@
                         --lrx 0.9s cubic-bezier(0.25, 0.8, 0.3, 1),
                         --lry 0.9s cubic-bezier(0.25, 0.8, 0.3, 1);
         }
-        .liquid.is-draining .liquid-layer {
-            transition: --lrx 0.8s cubic-bezier(0.55, 0, 0.7, 0.2),
-                        --lry 0.8s cubic-bezier(0.55, 0, 0.7, 0.2),
-                        --lx 0.8s ease, --ly 0.8s ease;
+        .liquid.is-leaving .liquid-layer {
+            transition: --lrx 0.2s ease-in, --lry 0.2s ease-in, --lx 0.2s ease, --ly 0.2s ease;
         }
         .liquid.liquid-snap .liquid-layer { transition: none; }
         /* the liquid is the hover now, so the old instant background swaps stand down */
@@ -3185,7 +3204,7 @@
             <div class="device-duo">
                 <div class="duo-laptop">
                     <div class="laptop-screen laptop-screen--app">
-                        <video class="duo-video" muted loop playsinline preload="none" poster="videos/zahir-app-mac-es.jpg" aria-label="Zahir Döner: la web en escritorio"><source src="videos/zahir-app-mac-es.mp4" type="video/mp4"></video>
+                        <video class="duo-video" muted loop playsinline preload="none" data-poster="videos/zahir-app-mac-es.jpg" aria-label="Zahir Döner: la web en escritorio"><source src="videos/zahir-app-mac-es.mp4" type="video/mp4"></video>
                     </div>
                     <div class="laptop-base"></div>
                     <p class="duo-label"><span data-lang="en">Desktop</span><span data-lang="es">Escritorio</span></p>
@@ -3194,7 +3213,7 @@
                     <div class="duo-phone-body">
                         <div class="duo-phone-notch"></div>
                         <div class="duo-phone-screen" style="--bar:#FFF8ED">
-                        <video class="duo-video" muted loop playsinline preload="none" poster="videos/zahir-app-iphone-es.jpg" aria-label="Zahir Döner: la web en el móvil"><source src="videos/zahir-app-iphone-es.mp4" type="video/mp4"></video>
+                        <video class="duo-video" muted loop playsinline preload="none" data-poster="videos/zahir-app-iphone-es.jpg" aria-label="Zahir Döner: la web en el móvil"><source src="videos/zahir-app-iphone-es.mp4" type="video/mp4"></video>
                         </div>
                     </div>
                     <p class="duo-label"><span data-lang="en">Mobile</span><span data-lang="es">Móvil</span></p>
@@ -3283,8 +3302,8 @@
 
         <div class="case-embed case-embed-wide">
             <h3><span data-lang="en">The main mechanics in 30 seconds</span><span data-lang="es">Las mecánicas principales en 30 segundos</span></h3>
-            <div class="case-video" data-lang="es"><video controls muted playsinline preload="none" poster="videos/brio-es-poster.jpg" aria-label="Brío: las mecánicas principales"><source src="videos/brio-es-720.mp4" type="video/mp4" media="(max-width: 800px)"><source src="videos/brio-es-1080.mp4" type="video/mp4"></video></div>
-            <div class="case-video" data-lang="en"><video controls muted playsinline preload="none" poster="videos/brio-en-poster.jpg" aria-label="Brío: the main mechanics"><source src="videos/brio-en-720.mp4" type="video/mp4" media="(max-width: 800px)"><source src="videos/brio-en-1080.mp4" type="video/mp4"></video></div>
+            <div class="case-video" data-lang="es"><video controls muted playsinline preload="none" data-poster="videos/brio-es-poster.jpg" aria-label="Brío: las mecánicas principales"><source src="videos/brio-es-720.mp4" type="video/mp4" media="(max-width: 800px)"><source src="videos/brio-es-1080.mp4" type="video/mp4"></video></div>
+            <div class="case-video" data-lang="en"><video controls muted playsinline preload="none" data-poster="videos/brio-en-poster.jpg" aria-label="Brío: the main mechanics"><source src="videos/brio-en-720.mp4" type="video/mp4" media="(max-width: 800px)"><source src="videos/brio-en-1080.mp4" type="video/mp4"></video></div>
             <p class="embed-note"><span data-lang="en">Interface recreated from the app, with demo data and made-up names.</span><span data-lang="es">Interfaz recreada a partir de la app, con datos de prueba y nombres inventados.</span></p>
         </div>
 
@@ -3350,8 +3369,8 @@
             <div class="device-duo">
                 <div class="duo-laptop">
                     <div class="laptop-screen laptop-screen--app">
-                        <video class="duo-video" data-lang="es" muted loop playsinline preload="none" poster="videos/brio-app-mac-es.jpg" aria-label="Brío: la app en escritorio"><source src="videos/brio-app-mac-es.mp4" type="video/mp4"></video>
-                        <video class="duo-video" data-lang="en" muted loop playsinline preload="none" poster="videos/brio-app-mac-en.jpg" aria-label="Brío: la app en escritorio"><source src="videos/brio-app-mac-en.mp4" type="video/mp4"></video>
+                        <video class="duo-video" data-lang="es" muted loop playsinline preload="none" data-poster="videos/brio-app-mac-es.jpg" aria-label="Brío: la app en escritorio"><source src="videos/brio-app-mac-es.mp4" type="video/mp4"></video>
+                        <video class="duo-video" data-lang="en" muted loop playsinline preload="none" data-poster="videos/brio-app-mac-en.jpg" aria-label="Brío: la app en escritorio"><source src="videos/brio-app-mac-en.mp4" type="video/mp4"></video>
                     </div>
                     <div class="laptop-base"></div>
                     <p class="duo-label"><span data-lang="en">Desktop</span><span data-lang="es">Escritorio</span></p>
@@ -3360,8 +3379,8 @@
                     <div class="duo-phone-body">
                         <div class="duo-phone-notch"></div>
                         <div class="duo-phone-screen" style="--bar:#EECED0">
-                        <video class="duo-video" data-lang="es" muted loop playsinline preload="none" poster="videos/brio-app-iphone-es.jpg" aria-label="Brío: la app en el móvil"><source src="videos/brio-app-iphone-es.mp4" type="video/mp4"></video>
-                        <video class="duo-video" data-lang="en" muted loop playsinline preload="none" poster="videos/brio-app-iphone-en.jpg" aria-label="Brío: la app en el móvil"><source src="videos/brio-app-iphone-en.mp4" type="video/mp4"></video>
+                        <video class="duo-video" data-lang="es" muted loop playsinline preload="none" data-poster="videos/brio-app-iphone-es.jpg" aria-label="Brío: la app en el móvil"><source src="videos/brio-app-iphone-es.mp4" type="video/mp4"></video>
+                        <video class="duo-video" data-lang="en" muted loop playsinline preload="none" data-poster="videos/brio-app-iphone-en.jpg" aria-label="Brío: la app en el móvil"><source src="videos/brio-app-iphone-en.mp4" type="video/mp4"></video>
                         </div>
                     </div>
                     <p class="duo-label"><span data-lang="en">Mobile</span><span data-lang="es">Móvil</span></p>
@@ -3391,8 +3410,8 @@
 
         <div class="case-embed case-embed-wide">
             <h3><span data-lang="en">The main mechanics in 30 seconds</span><span data-lang="es">Las mecánicas principales en 30 segundos</span></h3>
-            <div class="case-video" data-lang="es"><video controls muted playsinline preload="none" poster="videos/bote-es-poster.jpg" aria-label="Bote: las mecánicas principales"><source src="videos/bote-es-720.mp4" type="video/mp4" media="(max-width: 800px)"><source src="videos/bote-es-1080.mp4" type="video/mp4"></video></div>
-            <div class="case-video" data-lang="en"><video controls muted playsinline preload="none" poster="videos/bote-en-poster.jpg" aria-label="Bote: the main mechanics"><source src="videos/bote-en-720.mp4" type="video/mp4" media="(max-width: 800px)"><source src="videos/bote-en-1080.mp4" type="video/mp4"></video></div>
+            <div class="case-video" data-lang="es"><video controls muted playsinline preload="none" data-poster="videos/bote-es-poster.jpg" aria-label="Bote: las mecánicas principales"><source src="videos/bote-es-720.mp4" type="video/mp4" media="(max-width: 800px)"><source src="videos/bote-es-1080.mp4" type="video/mp4"></video></div>
+            <div class="case-video" data-lang="en"><video controls muted playsinline preload="none" data-poster="videos/bote-en-poster.jpg" aria-label="Bote: the main mechanics"><source src="videos/bote-en-720.mp4" type="video/mp4" media="(max-width: 800px)"><source src="videos/bote-en-1080.mp4" type="video/mp4"></video></div>
             <p class="embed-note"><span data-lang="en">Interface recreated from the app, with demo data and made-up names.</span><span data-lang="es">Interfaz recreada a partir de la app, con datos de prueba y nombres inventados.</span></p>
         </div>
 
@@ -3459,8 +3478,8 @@
             <div class="device-duo">
                 <div class="duo-laptop">
                     <div class="laptop-screen laptop-screen--app">
-                        <video class="duo-video" data-lang="es" muted loop playsinline preload="none" poster="videos/bote-app-mac-es.jpg" aria-label="Bote: la app en escritorio"><source src="videos/bote-app-mac-es.mp4" type="video/mp4"></video>
-                        <video class="duo-video" data-lang="en" muted loop playsinline preload="none" poster="videos/bote-app-mac-en.jpg" aria-label="Bote: la app en escritorio"><source src="videos/bote-app-mac-en.mp4" type="video/mp4"></video>
+                        <video class="duo-video" data-lang="es" muted loop playsinline preload="none" data-poster="videos/bote-app-mac-es.jpg" aria-label="Bote: la app en escritorio"><source src="videos/bote-app-mac-es.mp4" type="video/mp4"></video>
+                        <video class="duo-video" data-lang="en" muted loop playsinline preload="none" data-poster="videos/bote-app-mac-en.jpg" aria-label="Bote: la app en escritorio"><source src="videos/bote-app-mac-en.mp4" type="video/mp4"></video>
                     </div>
                     <div class="laptop-base"></div>
                     <p class="duo-label"><span data-lang="en">Desktop</span><span data-lang="es">Escritorio</span></p>
@@ -3469,8 +3488,8 @@
                     <div class="duo-phone-body">
                         <div class="duo-phone-notch"></div>
                         <div class="duo-phone-screen" style="--bar:#EAE8E4">
-                        <video class="duo-video" data-lang="es" muted loop playsinline preload="none" poster="videos/bote-app-iphone-es.jpg" aria-label="Bote: la app en el móvil"><source src="videos/bote-app-iphone-es.mp4" type="video/mp4"></video>
-                        <video class="duo-video" data-lang="en" muted loop playsinline preload="none" poster="videos/bote-app-iphone-en.jpg" aria-label="Bote: la app en el móvil"><source src="videos/bote-app-iphone-en.mp4" type="video/mp4"></video>
+                        <video class="duo-video" data-lang="es" muted loop playsinline preload="none" data-poster="videos/bote-app-iphone-es.jpg" aria-label="Bote: la app en el móvil"><source src="videos/bote-app-iphone-es.mp4" type="video/mp4"></video>
+                        <video class="duo-video" data-lang="en" muted loop playsinline preload="none" data-poster="videos/bote-app-iphone-en.jpg" aria-label="Bote: la app en el móvil"><source src="videos/bote-app-iphone-en.mp4" type="video/mp4"></video>
                         </div>
                     </div>
                     <p class="duo-label"><span data-lang="en">Mobile</span><span data-lang="es">Móvil</span></p>
@@ -3720,14 +3739,14 @@
                 // Real UI pieces lifted from the app, keyed by slot so DOM order can't shuffle them.
                 // `tile` is the glass tile's own size — the artwork is fitted inside it.
                 frags: {
-                    f1: { src: 'images/frags/mada/cart-card.png', look: 'plate',    tile: [170, 170] },
-                    f2: { src: 'images/frags/mada/price-slider.png', look: 'pale', tile: [190, 96] },
-                    f3: { src: 'images/frags/mada/save.png', look: 'dark',         tile: [76, 76] },
-                    f4: { src: 'images/frags/mada/cart-icon.png', look: 'pale',    tile: [72, 72] },
-                    f5: { src: 'images/frags/mada/search.png', look: 'dark',       tile: [60, 60] },
-                    f7: { src: 'images/frags/mada/messenger.png', look: 'dark',    tile: [52, 52] },
-                    f8: { src: 'images/frags/mada/search.png', look: 'dark',       tile: [52, 52] },
-                    f9: { src: 'images/frags/mada/save.png', look: 'dark',         tile: [60, 60] }
+                    f1: { src: 'images/frags/mada/cart-card.webp', look: 'plate',    tile: [170, 170] },
+                    f2: { src: 'images/frags/mada/price-slider.webp', look: 'pale', tile: [190, 96] },
+                    f3: { src: 'images/frags/mada/save.webp', look: 'dark',         tile: [76, 76] },
+                    f4: { src: 'images/frags/mada/cart-icon.webp', look: 'pale',    tile: [72, 72] },
+                    f5: { src: 'images/frags/mada/search.webp', look: 'dark',       tile: [60, 60] },
+                    f7: { src: 'images/frags/mada/messenger.webp', look: 'dark',    tile: [52, 52] },
+                    f8: { src: 'images/frags/mada/search.webp', look: 'dark',       tile: [52, 52] },
+                    f9: { src: 'images/frags/mada/save.webp', look: 'dark',         tile: [60, 60] }
                 },
                 accent: '#2E5BFF', // the "Comprar" button blue, sampled from the screenshot
                 // Their black as the outer, their blue as the core.
@@ -3809,11 +3828,11 @@
                 logo: 'images/projects/brio-logo.webp',
                 // Cut from the app's own Hoy screen (demo account).
                 frags: {
-                    f1: { src: 'images/frags/brio/anillos.png', look: 'plate',  tile: [180, 179] },
-                    f2: { src: 'images/frags/brio/hoy-toca.png', look: 'plate', tile: [224, 42] },
-                    f3: { src: 'images/frags/brio/level.png', look: 'plate',    tile: [200, 67] },
-                    f4: { src: 'images/frags/brio/proteina.png', look: 'plate', tile: [130, 62] },
-                    f5: { src: 'images/frags/brio/calorias.png', look: 'plate', tile: [120, 58] }
+                    f1: { src: 'images/frags/brio/anillos.webp', look: 'plate',  tile: [180, 179] },
+                    f2: { src: 'images/frags/brio/hoy-toca.webp', look: 'plate', tile: [224, 42] },
+                    f3: { src: 'images/frags/brio/level.webp', look: 'plate',    tile: [200, 67] },
+                    f4: { src: 'images/frags/brio/proteina.webp', look: 'plate', tile: [130, 62] },
+                    f5: { src: 'images/frags/brio/calorias.webp', look: 'plate', tile: [120, 58] }
                 },
                 accent: '#FF4D2E', // Brasa, the brand colour
                 bg: { core: '#FF4D2E', inner: '#8A2412', mid: '#2A0E08', outer: '#0A0A0A' }
@@ -3848,11 +3867,11 @@
                 logo: 'images/projects/bote-logo.png',
                 // Cut from the app's own Hoy screen (demo account, made-up names).
                 frags: {
-                    f1: { src: 'images/frags/bote/disponible.png', look: 'plate', tile: [200, 102] },
-                    f2: { src: 'images/frags/bote/consejo.png', look: 'plate',    tile: [190, 85] },
-                    f3: { src: 'images/frags/bote/por-cobrar.png', look: 'plate', tile: [200, 41] },
-                    f4: { src: 'images/frags/bote/ingresado.png', look: 'plate',  tile: [120, 76] },
-                    f5: { src: 'images/frags/bote/gastado.png', look: 'plate',    tile: [118, 75] }
+                    f1: { src: 'images/frags/bote/disponible.webp', look: 'plate', tile: [200, 102] },
+                    f2: { src: 'images/frags/bote/consejo.webp', look: 'plate',    tile: [190, 85] },
+                    f3: { src: 'images/frags/bote/por-cobrar.webp', look: 'plate', tile: [200, 41] },
+                    f4: { src: 'images/frags/bote/ingresado.webp', look: 'plate',  tile: [120, 76] },
+                    f5: { src: 'images/frags/bote/gastado.webp', look: 'plate',    tile: [118, 75] }
                 },
                 accent: '#D9F24A', // Pelota, the ball yellow
                 bg: { core: '#D9F24A', inner: '#5E6B16', mid: '#1A1E08', outer: '#0A0A0A' }
@@ -4210,11 +4229,12 @@
             if (!band || !block || !grid) return;
             const say = document.querySelector('.hero-say');
             if (!say) return;
-            if (window.matchMedia('(max-width: 1100px)').matches) { band.style.height = ''; return; }
+            if (window.matchMedia('(max-width: 1100px)').matches) { band.style.height = ''; band.classList.add('is-set'); return; }
             // offsetTop, never a rect: the block is translated by the arrival animation,
             // and a rect would measure it in mid-flight and leave the edge 9px adrift.
             const top = say.offsetTop + block.offsetTop;
             band.style.height = Math.max(120, grid.offsetHeight - top) + 'px';
+            band.classList.add('is-set');
         }
 
         // Fixed resting transform per artefact. Re-applied after every render so the
@@ -4529,6 +4549,20 @@
             });
         });
 
+        /* ---------- Posters load only for videos about to be seen ----------
+           Every case's posters, in both languages, used to download on arrival, about
+           half a megabyte for cases nobody had opened. A video in a hidden case or in the
+           other language is display:none and never intersects, so it never asks. */
+        (function lazyPosters() {
+            const vids = document.querySelectorAll('video[data-poster]');
+            const give = v => { v.poster = v.dataset.poster; v.removeAttribute('data-poster'); };
+            if (!('IntersectionObserver' in window)) { vids.forEach(give); return; }
+            const io = new IntersectionObserver(entries => entries.forEach(e => {
+                if (e.isIntersecting) { give(e.target); io.unobserve(e.target); }
+            }), { rootMargin: '800px 0px' });
+            vids.forEach(v => io.observe(v));
+        })();
+
         /* ---------- Recorded app videos: each one plays only while it is on screen ---------- */
         const appVideos = document.querySelectorAll('video.duo-video');
         if (appVideos.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -4545,121 +4579,165 @@
         }
 
 
-        /* ---------- Liquid buttons (see the CSS of the same name) ---------- */
+        /* ---------- Liquid buttons (see the CSS of the same name) ----------
+           One element holds the liquid at a time. The element under the mouse is
+           tracked by hit-testing every move, not by trusting over/out pairs, which
+           fast or diagonal passes drop. Layers are rebuilt on each entry, so they always
+           match the button's current layout, and removed once drained, so nothing is
+           left floating. */
         (function liquidButtons() {
             const SEL = '.case-link, .primary-btn, .mail-btn, .contact-btn, .send-btn, .case-tab, .resume-pill, .ix-btn';
-            const DROP = 22;                       // resting radius of the hover drop
+            const DROP = 22;
+            const FILL_MS = 900, HOLD_MS = 400, OUT_MS = 260;
+            const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
             const COPY = ['display', 'flexDirection', 'alignItems', 'justifyContent', 'gap',
                 'rowGap', 'columnGap', 'gridTemplateColumns', 'gridTemplateRows',
                 'paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft',
                 'fontFamily', 'fontSize', 'fontWeight', 'letterSpacing', 'lineHeight',
                 'textAlign', 'whiteSpace', 'textTransform'];
-            function skip(el) {
-                return el.disabled || el.getAttribute('aria-selected') === 'true' || el.classList.contains('is-on');
-            }
-            // The layer is a copy of the label laid out exactly like the button.
-            function layer(el) {
-                let ly = el._liquidLayer;
-                const sig = [...el.childNodes].filter(n => n !== ly)
-                    .map(n => n.outerHTML || n.textContent).join('');
-                if (!ly || !ly.isConnected || ly._for !== sig) {
-                    if (ly) ly.remove();
-                    el.classList.add('liquid');
-                    ly = document.createElement('span');
-                    ly.className = 'liquid-layer';
-                    ly.setAttribute('aria-hidden', 'true');
-                    [...el.childNodes].forEach(n => ly.appendChild(n.cloneNode(true)));
-                    ly.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
-                    el.appendChild(ly);
-                    ly._for = sig;
-                    el._liquidLayer = ly;
-                }
+            const live = new Set();     // elements that currently own a layer
+            let hovered = null;         // element under the mouse
+            let pressed = null;         // element being pressed
+            let lastMove = null;
+
+            const target = el => {
+                const t = el && el.closest && el.closest(SEL);
+                if (!t || t.disabled || t.getAttribute('aria-selected') === 'true' && t.classList.contains('case-tab')) return null;
+                return t;
+            };
+            function build(el) {
+                drop(el, true);
+                el.classList.add('liquid');
+                const ly = document.createElement('span');
+                ly.className = 'liquid-layer';
+                ly.setAttribute('aria-hidden', 'true');
+                [...el.childNodes].forEach(n => ly.appendChild(n.cloneNode(true)));
+                ly.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
                 const cs = getComputedStyle(el);
                 COPY.forEach(k => { ly.style[k] = cs[k]; });
+                el.appendChild(ly);
+                el._ly = ly;
+                live.add(el);
                 return ly;
             }
-            function point(el, e) {
-                const r = el.getBoundingClientRect();
-                const bl = parseFloat(getComputedStyle(el).borderLeftWidth) || 0;
-                const bt = parseFloat(getComputedStyle(el).borderTopWidth) || 0;
-                const x = e.clientX - r.left - bl, y = e.clientY - r.top - bt;
-                return { x, y, far: Math.hypot(Math.max(x, r.width - x), Math.max(y, r.height - y)) + 4 };
+            function drop(el, now) {                       // remove the layer entirely
+                clearTimeout(el._t1); clearTimeout(el._t2);
+                if (el._ly) el._ly.remove();
+                el._ly = null;
+                el.classList.remove('is-full', 'is-leaving', 'liquid-snap');
+                live.delete(el);
             }
-            function set(ly, x, y, rx, ry) {
-                if (x != null) { ly.style.setProperty('--lx', x + 'px'); ly.style.setProperty('--ly', y + 'px'); }
-                if (rx != null) { ly.style.setProperty('--lrx', rx + 'px'); ly.style.setProperty('--lry', ry + 'px'); }
+            function local(el, x, y) {
+                const r = el.getBoundingClientRect();
+                const cs = getComputedStyle(el);
+                const px = x - r.left - (parseFloat(cs.borderLeftWidth) || 0);
+                const py = y - r.top - (parseFloat(cs.borderTopWidth) || 0);
+                return { x: px, y: py, far: Math.hypot(Math.max(px, r.width - px), Math.max(py, r.height - py)) + 4 };
+            }
+            function shape(ly, p, rx, ry) {
+                if (p) { ly.style.setProperty('--lx', p.x + 'px'); ly.style.setProperty('--ly', p.y + 'px'); }
+                ly.style.setProperty('--lrx', rx + 'px');
+                ly.style.setProperty('--lry', ry + 'px');
             }
             function snap(el, fn) {
-                el.classList.add('liquid-snap');
-                fn();
-                void el.offsetWidth;
-                el.classList.remove('liquid-snap');
+                el.classList.add('liquid-snap'); fn(); void el.offsetWidth; el.classList.remove('liquid-snap');
+            }
+            function shrinkAway(el) {                      // drain to nothing, then remove
+                if (!el._ly) return;
+                clearTimeout(el._t1); clearTimeout(el._t2);
+                el.classList.remove('is-full');
+                el.classList.add('is-leaving');
+                shape(el._ly, null, 0, 0);
+                el._t2 = setTimeout(() => drop(el), reduce.matches ? 0 : OUT_MS);
+            }
+            // Only one element may hold liquid: anything else drains now.
+            function only(el) { live.forEach(o => { if (o !== el) shrinkAway(o); }); }
+
+            function enter(el, x, y) {
+                hovered = el;
+                only(el);
+                if (reduce.matches || el === pressed) return;
+                const ly = build(el);
+                const p = local(el, x, y);
+                snap(el, () => shape(ly, p, 0, 0));
+                shape(ly, null, DROP, DROP);
+            }
+            function leave(el) {
+                if (hovered === el) hovered = null;
+                if (el !== pressed) shrinkAway(el);
             }
 
-            document.addEventListener('pointerover', e => {
-                if (e.pointerType !== 'mouse') return;
-                const el = e.target.closest && e.target.closest(SEL);
-                if (!el || el.contains(e.relatedTarget) || skip(el)) return;
-                const ly = layer(el);
-                const p = point(el, e);
-                el._hover = true;
-                if (el.classList.contains('is-full')) return;
-                el.classList.remove('is-draining');
-                snap(el, () => set(ly, p.x, p.y, 0, 0));
-                set(ly, null, null, DROP, DROP);
-                el._last = { x: e.clientX, y: e.clientY, t: performance.now() };
-            });
             document.addEventListener('pointermove', e => {
-                const el = e.target.closest && e.target.closest('.liquid');
-                if (!el || !el._hover || el.classList.contains('is-full') || !el._liquidLayer) return;
-                const p = point(el, e);
-                // Stretch along the direction of travel, as a heavy drop would.
-                const now = performance.now(), l = el._last || { x: e.clientX, y: e.clientY, t: now };
+                if (e.pointerType !== 'mouse') return;
+                const el = target(document.elementFromPoint(e.clientX, e.clientY));
+                if (el !== hovered) {
+                    if (hovered) leave(hovered);
+                    if (el) enter(el, e.clientX, e.clientY);
+                }
+                if (!el || !el._ly || el.classList.contains('is-full') || el.classList.contains('is-leaving')) return;
+                // Stretch along the direction of travel, like a heavy drop.
+                const now = performance.now();
+                const l = lastMove || { x: e.clientX, y: e.clientY, t: now };
                 const dt = Math.max(16, now - l.t);
                 const vx = (e.clientX - l.x) / dt, vy = (e.clientY - l.y) / dt;
-                el._last = { x: e.clientX, y: e.clientY, t: now };
-                const k = Math.min(0.6, Math.hypot(vx, vy) * 0.5);
-                const along = Math.abs(vx) >= Math.abs(vy);
-                set(el._liquidLayer, p.x, p.y,
-                    DROP * (along ? 1 + k : 1 - k * 0.4),
-                    DROP * (along ? 1 - k * 0.4 : 1 + k));
-                clearTimeout(el._settle);
-                el._settle = setTimeout(() => {
-                    if (el._hover && !el.classList.contains('is-full')) set(el._liquidLayer, null, null, DROP, DROP);
-                }, 120);
+                lastMove = { x: e.clientX, y: e.clientY, t: now };
+                const k = Math.min(0.5, Math.hypot(vx, vy) * 0.4);
+                const h = Math.abs(vx) >= Math.abs(vy);
+                shape(el._ly, local(el, e.clientX, e.clientY),
+                    DROP * (h ? 1 + k : 1 - k * 0.4), DROP * (h ? 1 - k * 0.4 : 1 + k));
+                clearTimeout(el._t1);
+                el._t1 = setTimeout(() => {
+                    if (el._ly && hovered === el && !el.classList.contains('is-full')) shape(el._ly, null, DROP, DROP);
+                }, 110);
             }, { passive: true });
-            document.addEventListener('pointerout', e => {
-                const el = e.target.closest && e.target.closest('.liquid');
-                if (!el || el.contains(e.relatedTarget)) return;
-                el._hover = false;
-                if (el.classList.contains('is-full') || !el._liquidLayer) return;
-                set(el._liquidLayer, null, null, 0, 0);
-            });
+            // The pointer left the window, the tab went away, or the page moved under it.
+            const clearHover = () => { if (hovered) leave(hovered); };
+            document.documentElement.addEventListener('pointerleave', clearHover);
+            window.addEventListener('blur', clearHover);
+            document.addEventListener('visibilitychange', clearHover);
+            window.addEventListener('scroll', () => {
+                if (hovered && lastMove) {
+                    const el = target(document.elementFromPoint(lastMove.x, lastMove.y));
+                    if (el !== hovered) clearHover();
+                }
+            }, { passive: true });
 
             document.addEventListener('pointerdown', e => {
-                const el = e.target.closest && e.target.closest(SEL);
-                if (!el || skip(el)) return;
-                const ly = layer(el);
-                const p = point(el, e);
-                clearTimeout(el._liquidT);
-                el.classList.remove('is-draining');
-                if (!el._hover || e.pointerType !== 'mouse') snap(el, () => set(ly, p.x, p.y, 0, 0));
+                const el = target(e.target);
+                if (!el) return;
+                only(el);
+                pressed = el;
+                const p = local(el, e.clientX, e.clientY);
+                let ly = el._ly;
+                if (!ly || el.classList.contains('is-leaving')) {
+                    ly = build(el);
+                    snap(el, () => shape(ly, p, 0, 0));
+                }
+                el.classList.remove('is-leaving');
                 el.classList.add('is-full');
-                set(ly, p.x, p.y, p.far, p.far);
-                const t0 = performance.now();
-                // However short the click, the fill reaches the edges and holds a beat.
-                const release = () => {
-                    const left = Math.max(0, 900 - (performance.now() - t0));
-                    el._liquidT = setTimeout(() => {
-                        el.classList.remove('is-full');
-                        el.classList.add('is-draining');
-                        set(ly, null, null, el._hover ? DROP : 0, el._hover ? DROP : 0);
-                        setTimeout(() => el.classList.remove('is-draining'), 800);
-                    }, left + 500);
-                };
-                el.addEventListener('pointerup', release, { once: true });
-                el.addEventListener('pointercancel', release, { once: true });
+                if (reduce.matches) snap(el, () => shape(ly, p, p.far, p.far));
+                else shape(ly, p, p.far, p.far);
+                el._pressedAt = performance.now();
             });
+            function release() {
+                const el = pressed;
+                pressed = null;
+                if (!el) return;
+                const wait = reduce.matches ? 250 : Math.max(0, FILL_MS - (performance.now() - el._pressedAt)) + HOLD_MS;
+                clearTimeout(el._t1);
+                el._t1 = setTimeout(() => {
+                    if (!el._ly) return;
+                    if (hovered === el && !reduce.matches) {
+                        // still under the mouse: drain back to the hover drop
+                        el.classList.remove('is-full');
+                        shape(el._ly, lastMove ? local(el, lastMove.x, lastMove.y) : null, DROP, DROP);
+                    } else {
+                        shrinkAway(el);
+                    }
+                }, wait);
+            }
+            document.addEventListener('pointerup', release, true);
+            document.addEventListener('pointercancel', release, true);
         })();
 
         /* ---------- iPhone status bar above each recorded phone video ---------- */
@@ -4970,10 +5048,6 @@
          packages: these pages are static HTML in /public and never render through the
          Next.js layout, so the <Analytics /> component would never mount. Both features
          must be switched on in the Vercel dashboard, which is what creates these routes. -->
-    <script>
-        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-    </script>
-    <script defer src="/_vercel/insights/script.js"></script>
     <script>
         window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
     </script>
