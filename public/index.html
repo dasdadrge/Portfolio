@@ -20,13 +20,27 @@
          lab measures as the largest paint are fetched first. -->
     <link rel="preload" as="image" href="images/projects/mada-screen.webp" fetchpriority="high">
     <link rel="preload" as="image" href="images/frags/mada/cart-card.webp" fetchpriority="high">
+    <!-- Fraunces is served from here, cut to Latin and to the weights and softness the page
+         uses, and preloaded: it sets the masthead, and arriving late it moved the hero. -->
+    <link rel="preload" as="font" type="font/woff2" href="fonts/fraunces-roman.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="fonts/fraunces-italic.woff2" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <!-- The fonts stay a normal stylesheet: loaded without blocking, the hero is measured
          against the fallback and jumps when they swap in (CLS 0.2 to 0.45 in Lighthouse). -->
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&amp;family=Big+Shoulders+Display:wght@800&amp;family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&amp;family=Fraunces:ital,opsz,SOFT,WONK,wght@0,60..144,0..40,0..1,400..900;1,60..144,0..40,0..1,400..900&amp;family=Figtree:wght@500;700&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&amp;family=Big+Shoulders+Display:wght@800&amp;family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&amp;family=Figtree:wght@500;700&amp;display=swap" rel="stylesheet">
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <style>
+        @font-face {
+            font-family: 'Fraunces';
+            src: url('fonts/fraunces-roman.woff2') format('woff2');
+            font-weight: 400 900; font-style: normal; font-display: swap;
+        }
+        @font-face {
+            font-family: 'Fraunces';
+            src: url('fonts/fraunces-italic.woff2') format('woff2');
+            font-weight: 400 900; font-style: italic; font-display: swap;
+        }
         :root {
             /* Brand palette */
             --alabaster: #E5E4E2;
